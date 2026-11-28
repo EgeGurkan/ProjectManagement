@@ -1,0 +1,9 @@
+{
+  "appId": "com.egegurkan.kule",
+  "appName": "Kule",
+  "webDir": "www",
+  "backgroundColor": "#0b1020",
+  "android": {
+    "allowMixedContent": false
+  }
+}
