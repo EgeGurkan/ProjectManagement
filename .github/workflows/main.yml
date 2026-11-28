@@ -29,6 +29,9 @@ jobs:
       - name: Android projesini olustur
         run: npx cap add android
 
+      - name: Ikonlari uret
+        run: npm run make-icons && npx capacitor-assets generate --android
+
       - name: Capacitor senkronize et
         run: npx cap sync android
 
