@@ -4,7 +4,7 @@ An interactive, single-file **3D architectural diorama and cloud-connected facil
 
 > **Legal Disclaimer:** This project is created strictly as a non-commercial personal hobby, educational, and 3D WebGL/Three.js visualization experiment. It has **no affiliation, partnership, sponsorship, license, or official connection with Türkiye İş Bankası A.Ş.** or any public/private institution. Users are solely responsible for any content entered or synchronized; never enter confidential corporate data or sensitive personal information (KVKK / GDPR).
 
-> **Live Demo:** Use the application directly in your browser with zero installation:
+> **Live** Use the application directly in your browser with zero installation:
 > [**https://egegurkan.github.io/Tower/**](https://egegurkan.github.io/Tower/)
 
 Built inside a single `index.html` file powered by **Three.js**, every building floor, architectural detail, texture, GLSL shader, and procedural Web Audio soundscape is generated directly in code—requiring zero build tools and zero external 3D asset files, while synchronizing all tasks, notes, reminders, and release changelogs live with an online **Google Sheets / Google Drive** workbook.
