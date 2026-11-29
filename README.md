@@ -144,7 +144,7 @@ Core architectural, visual, and organizational parameters live in the `CONFIG` b
 
 - `CONFIG.towers`: Coordinates, floor counts, slab heights, setbacks, dimensions, and facade palettes.
 - `CONFIG.podium` & `CONFIG.site`: Podium geometry, helipad, skylight, galleries, courtyard, smoking pavilion, parking lots, and landscape layout.
-- `CONFIG.team`: Default facility management roster, roles, groups, and discipline mappings.
+- **Team roster:** not stored in the code. Names, roles, groups, disciplines and optional personal speech lines (`about`, `quotes`) are loaded from the `team` field of the online `Info` → `state` record; edit them in the **Team** tab of the Management Dashboard.
 - `CONFIG.floorInfo` & `CONFIG.spaces`: Default floor department names, restricted-floor flags, and campus-wide shared spaces.
 - `CONFIG.holidays`: Calendar dates (`MM-DD`) that trigger the giant facade Turkish flag on Tower 1.
 

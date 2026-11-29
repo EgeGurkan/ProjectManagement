@@ -743,18 +743,9 @@ const CONFIG = {
   life: { personScale:1.7, carScale:1.45 },          // diorama ölçeğinde insan / araç büyütmesi
   // Bina yönetim ekibi (görev dağılımı, otomatik atama ve kişiselleştirilmiş yorumlar için).
   // disc: sorumlu olduğu disiplinler → mimari, insaat, elektrik, mekanik, bakim, yonetim, guvenlik, temizlik, bt, diger
-  team: [
-    { name:'Murat Karluk Çetinkaya', role:'İnşaat ve Gayrimenkul Yönetimi Bölüm Başkanı', group:'Yönetim', disc:['yonetim'] },
-    { name:'Bilge Başaran Çağlayan', role:'Mimar', group:'Yönetim', disc:['yonetim','mimari'] },
-    { name:'İsmail Erten', role:'Mimar', group:'Yönetim', disc:['yonetim','mimari'] },
-    { name:'Ruken Demir', role:'Mimar', group:'Mimari Grup', disc:['mimari'] },
-    { name:'Ege Gürkan', role:'Mimar', group:'Mimari Grup', disc:['mimari'] },
-    { name:'Can Akyol', role:'İnşaat Mühendisi', group:'Mühendislik Grup', disc:['insaat'] },
-    { name:'Fatih Alp Gündüz', role:'Elektrik Mühendisi', group:'Mühendislik Grup', disc:['elektrik'] },
-    { name:'Erdem Bilir', role:'Makine Mühendisi', group:'Mühendislik Grup', disc:['mekanik'] },
-    { name:'Muratcan Çevikbaş', role:'Bakım Onarım', group:'İŞMER', disc:['bakim','temizlik','guvenlik'] },
-    { name:'Rabia Mersin', role:'Tekniker', group:'Teknik Destek', disc:['bakim','diger'] },
-  ],
+  // Ekip listesi kodda tutulmaz: online Tower Google Sheets dosyasındaki state.team alanından yüklenir.
+  // Her üye: { name, role, group, disc:[...], about:['{n} hakkında yorum'], quotes:['kendi sözü'] }
+  team: [],
   // Ekip listesini değiştirdiğinizde bu sayıyı artırın: kayıtlı verideki ekip, aynı isimli üyeler
   // güncellenerek ve yeni üyeler eklenerek otomatik eşitlenir (elle eklenen üyelere dokunulmaz).
   teamVersion: 2,
@@ -4989,16 +4980,10 @@ const TEAM_SELF={
   mekanik:['Herkes klimadan şikâyetçi; ben de termostatın yerini üçüncü kez gösterdim.','Soğutma kulesine çıktım, manzara harika. Fanlar da bana katılıyor.','Asansör trafiği analizimi bitirdim: sabah 08:55 kaos, 09:05 sükûnet.'],
   bakim:['Bugün altı arıza kaydı kapattım; yedincisi “kapı gıcırdıyor”. Yağdanlık yolda.','Bakım takvimimde boşluk yok; sadece bu mola var, o da kısa.','Çeşmenin pompasını kontrol ettim; o çalışırken ben de biraz dinleniyorum.'],
 };
-// İsme özel "başkaları onun hakkında" yorumları (disiplin yorumlarının yerine geçer)
-const ABOUT_BY_NAME={
-  'Rabia Mersin':[n=>`${n} arızayı daha kayıt açılmadan bulmuş; bina ona dert yanıyor herhalde.`, n=>`Tekniker ${n} ile tavan arasına baktık; kabloların hepsi etiketli. Benim masam bile o kadar düzenli değil.`, n=>`${n} ölçü aletini prize dayadı, priz itiraf etti.`, n=>`Teknik destek için ${n} aradım; çözüm, sorunu anlatmamdan kısa sürdü.`],
-};
-const ME_SPECIAL={'Rabia Mersin':['Bugün üç kat, iki pano, bir asansör makine dairesi. Adımsayar beni tebrik etti.','Teknik destek demek: herkes “bir bakar mısın?” der, ben bakarım, sorun utanır.','Klima, aydınlatma, kapı kartı... hepsine yetişiyorum; bir tek kahveme yetişemiyorum.'],
-  'Bilge Başaran Çağlayan':['Yönetim toplantısından çıktım, mimari revizyona girdim. Arada bu mola bir tatil.'],
-  'İsmail Erten':['Sabah bütçe tablosu, öğleden sonra cephe detayı. Akşam da ikisini birden rüyamda görürüm.'],
-  'Ege Gürkan':['Bu 3D modeli ben yaptım; asansörleri hızlandıramadım ama en azından ada uçuyor.','Görev listesini ben tuttum, kendi görevlerimi de ben unuttum.'],
-  'Murat Karluk Çetinkaya':['Bu ada projesinin bütçesini kim onayladı? ...Tamam, bendim.']};
-function teamAboutQuips(exclude){ const out=[]; for(const mb of DB.team){ if(mb.name===exclude) continue; const fns=ABOUT_BY_NAME[mb.name]||(mb.disc||[]).flatMap(d=>TEAM_ABOUT[d]||[]); if(fns.length) out.push(pick(fns)(mb.name));
+// İsme özel yorumlar online ekip kaydındaki about ({n} = üye adı) ve quotes alanlarından gelir.
+const memberAbout=mb=>Array.isArray(mb.about)&&mb.about.length?mb.about.map(x=>n=>String(x).split('{n}').join(n)):null;
+const memberQuotes=mb=>Array.isArray(mb.quotes)?mb.quotes.map(String):[];
+function teamAboutQuips(exclude){ const out=[]; for(const mb of DB.team){ if(mb.name===exclude) continue; const fns=memberAbout(mb)||(mb.disc||[]).flatMap(d=>TEAM_ABOUT[d]||[]); if(fns.length) out.push(pick(fns)(mb.name));
     const l=memberLoad(mb.name);
     if(l.over) out.push(`Görev dağılımına göre ${mb.name} şu an ${l.over} gecikmiş görevle uğraşıyor. Biri ona kahve götürsün.`);
     else if(l.open>=4) out.push(`${mb.name} ${l.open} açık görevle listenin zirvesinde. Görev dağılımı ekranı bile ona üzülüyor.`); }
@@ -5007,7 +4992,7 @@ function teamAboutQuips(exclude){ const out=[]; for(const mb of DB.team){ if(mb.
   const un=allTasks().filter(x=>x.t.status!=='done'&&!x.t.assignee).length; if(un>=2) out.push(`${un} görev hâlâ atanmamış. Yönetim Paneli’ndeki “otomatik dağıt” düğmesi bize göz kırpıyor.`);
   const rem=allReminderItems().filter(i=>!i.fired).length; if(rem) out.push(`Takvimde ${rem} hatırlatma kurulu. Bina bizi bizden iyi hatırlıyor.`);
   return out; }
-function selfQuips(mb){ const out=[...(ABOUT_BY_NAME[mb.name]?[]:(mb.disc||[]).flatMap(d=>TEAM_SELF[d]||[])),...(ME_SPECIAL[mb.name]||[]),...(ME_SPECIAL[mb.name]||[])]; const l=memberLoad(mb.name);
+function selfQuips(mb){ const out=[...(memberAbout(mb)?[]:(mb.disc||[]).flatMap(d=>TEAM_SELF[d]||[])),...memberQuotes(mb),...memberQuotes(mb)]; const l=memberLoad(mb.name);
   if(l.open) out.push(`Üzerimde ${l.open} açık görev var${l.over?`, ${l.over} tanesi gecikmiş`:''}. Bu molayı da görev olarak mı eklesem?`); else out.push('Bütün görevlerim bitti! Biri yeni görev yazmadan kaçayım.');
   if(l.soon) out.push(`Önümüzdeki hafta ${l.soon} görevimin süresi doluyor. Hatırlatıcılar şimdiden ısınıyor.`);
   return out; }
@@ -5346,7 +5331,7 @@ function allUnits(){ return [...floors,...spaces]; }
 /* ---- Kayıt, Google Drive bulut senkronizasyonu (5 dk otomatik + lokal file:// JSONP/gviz + yazma doğrulaması), geri alma, aktivite ---- */
 let saveT=null, cloudSaveT=null, lastSavedToast=0;
 const DEFAULT_SHEET_ID='1JK9sMVPgdKT76H0nBrXooU5YYm3hNM91OnOQbrx0EJ4';
-const CLOUD={ status:'idle', msg:'Google Drive senkronizasyonu hazır', lastSync:0, lastSentJson:'', busy:false, authBlocked:false, gvizOnly:false, autoTimer:null };
+const CLOUD={ pulledOnce:false, status:'idle', msg:'Google Drive senkronizasyonu hazır', lastSync:0, lastSentJson:'', busy:false, authBlocked:false, gvizOnly:false, autoTimer:null };
 function statePayloadObj(){ return { floors:DB.floors, activity:DB.activity, reminders:DB.reminders, team:DB.team, teamVersion:DB.teamVersion }; }
 function buildFlatTasksForCloud(){
   const out=[];
@@ -5482,6 +5467,7 @@ function sameCloudFloors(a,b){
 async function cloudPushState(manual=false){
   const url=(DEFAULT_CLOUD_URL||DB.settings.cloudUrl||'').trim();
   if(!url||(!manual&&DB.settings.cloudSync===false)) return false;
+  if(!CLOUD.pulledOnce){ if(manual) toast('Önce online Tower tablosu okunmalı; boş veriyle üzerine yazılmaz','err',3200); return false; }
   const stateJson=JSON.stringify(statePayloadObj());
   if(!manual && stateJson===CLOUD.lastSentJson) return true;
   CLOUD.busy=true; CLOUD.status='saving'; CLOUD.msg='⏳ Google Drive’a yazılıp doğrulanıyor…'; refreshCloudPill();
@@ -5565,6 +5551,7 @@ async function cloudPullState(manual=false){
         DB.activity=v.data.activity||[];
         DB.reminders=v.data.reminders||[];
         if(Array.isArray(v.data.team)&&v.data.team.length) DB.team=v.data.team;
+        CLOUD.pulledOnce=true;
         CLOUD.lastSentJson=JSON.stringify(statePayloadObj());
         statsCache.clear();
         updateFloorVisuals(); updateIndicators(); updatePins(); renderSummary(); updateBell();
@@ -5579,6 +5566,8 @@ async function cloudPullState(manual=false){
         return true;
       }
     }
+    // Servis yanıt verdi ama henüz kayıtlı durum yok (yeni tablo): ilk yazmaya izin ver
+    try{ const j=JSON.parse(txt); if(j&&j.ok&&!j.data_json&&!j.state) CLOUD.pulledOnce=true; }catch(e){}
     throw new Error('no_state');
   }catch(e){
     CLOUD.status='err';
@@ -6180,7 +6169,7 @@ function validateImport(obj){
   if(skipped) warn.push(`${skipped} tanınmayan kat anahtarı atlandı.`);
   const activity=Array.isArray(data.activity)?data.activity.filter(a=>a&&typeof a==='object'&&a.floor&&a.text).map(a=>({id:str(a.id,64)||uid(),ts:+a.ts||Date.now(),floor:str(a.floor,20),type:str(a.type,20),text:str(a.text,300)})):[];
   const reminders=Array.isArray(data.reminders)?data.reminders.filter(r=>r&&typeof r==='object'&&r.text&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(r.at||'')).map(r=>({id:str(r.id,64)||uid(),text:str(r.text,160),at:String(r.at).slice(0,16),floor:floorByKey.has(r.floor)?r.floor:null,fired:!!r.fired,done:!!r.done,created:+r.created||Date.now()})):[];
-  const team=Array.isArray(data.team)?data.team.filter(m=>m&&typeof m==='object'&&str(m.name).trim()).map(m=>({id:str(m.id,64)||uid(),name:str(m.name,80),role:str(m.role,80),group:str(m.group,60),disc:Array.isArray(m.disc)?m.disc.filter(d=>DISC_L[d]):[]})):null;
+  const team=Array.isArray(data.team)?data.team.filter(m=>m&&typeof m==='object'&&str(m.name).trim()).map(m=>({id:str(m.id,64)||uid(),name:str(m.name,80),role:str(m.role,80),group:str(m.group,60),disc:Array.isArray(m.disc)?m.disc.filter(d=>DISC_L[d]):[],...(Array.isArray(m.about)?{about:m.about.map(x=>str(x,400)).filter(Boolean).slice(0,20)}:{}),...(Array.isArray(m.quotes)?{quotes:m.quotes.map(x=>str(x,400)).filter(Boolean).slice(0,20)}:{})})):null;
   return { data:{floors:floorsOut,activity,reminders,team}, settings:obj.settings&&typeof obj.settings==='object'?obj.settings:null, view:obj.view&&typeof obj.view==='object'?obj.view:null, counts:{floors:nF,tasks:nT,notes:nN,activity:activity.length}, warn, exportedAt:obj.exportedAt };
 }
 function onImportFile(e){
@@ -6779,9 +6768,9 @@ function openDashboard(tab='ozet'){
         <table class="ptable"><thead><tr><th>Ad Soyad</th><th>Görev</th><th>Grup</th><th>Disiplinler</th><th></th></tr></thead><tbody>
         ${DB.team.map((mb,i)=>`<tr data-i="${i}"><td><input class="inp" data-f="name" value="${esc(mb.name)}" style="width:100%"></td><td><input class="inp" data-f="role" value="${esc(mb.role)}" style="width:100%"></td><td><input class="inp" data-f="group" value="${esc(mb.group)}" style="width:100%"></td>
           <td><div class="chips">${DISC.map(([d,l,c])=>`<button class="chip ${(mb.disc||[]).includes(d)?'on':''}" data-d="${d}" style="${(mb.disc||[]).includes(d)?'background:'+c+'55':''}">${l}</button>`).join('')}</div></td><td><button class="btn icon sm danger" data-del title="Ekipten çıkar">${ic('trash')}</button></td></tr>`).join('')}
-        </tbody></table><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" id="tm-add">${ic('plus')}Üye ekle</button><button class="btn sm" id="tm-reset">Varsayılan ekibi yükle</button></div>`;
+        </tbody></table><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" id="tm-add">${ic('plus')}Üye ekle</button><button class="btn sm" id="tm-reset">Ekibi tablodan yükle</button></div>`;
       $('#tm-add',E).onclick=()=>{ mutate(()=>DB.team.push({id:uid(),name:'Yeni Üye',role:'',group:'',disc:[]})); draw(); };
-      $('#tm-reset',E).onclick=async()=>{ if(await confirmBox('Ekip listesi yapılandırmadaki varsayılan ekiple değiştirilsin mi?','Yükle',false)){ mutate(()=>{ DB.team=defaultTeam(); }); draw(); } };
+      $('#tm-reset',E).onclick=async()=>{ if(await confirmBox('Ekip listesi online Tower tablosundan yeniden yüklensin mi? (Kaydedilmemiş yerel değişiklikler kaybolur)','Yükle',false)){ await cloudPullState(true); draw(); } };
     }
   };
   E.addEventListener('click',e=>{
