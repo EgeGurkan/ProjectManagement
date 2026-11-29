@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Tower.apk
 
 on:
   push:
@@ -20,27 +20,73 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Bagimliliklari kur
+      - name: Install dependencies
         run: npm install
 
-      - name: Web dosyalarini hazirla
+      - name: Prepare web files
         run: npm run prepare-web
 
-      - name: Android projesini olustur
+      - name: Create Android project
         run: npx cap add android
 
-      - name: Ikonlari uret
+      - name: Generate icons
         run: npm run make-icons && npx capacitor-assets generate --android
 
-      - name: Capacitor senkronize et
+      - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Debug APK derle
+      - name: Build release APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
 
-      - name: APK'yi yukle
+      - name: Sign release APK as Tower.apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p dist-apk
+
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
+            KS_PASS="$KEYSTORE_PASSWORD"
+            K_ALIAS="$KEY_ALIAS"
+            K_PASS="$KEY_PASSWORD"
+          else
+            echo "::warning::Signing secrets not set; signing with a temporary key (updates will require uninstalling the previous version)."
+            KS_PASS="$(openssl rand -hex 16)"
+            K_ALIAS="tower"
+            K_PASS="$KS_PASS"
+            keytool -genkeypair -noprompt \
+              -keystore release.keystore \
+              -alias "$K_ALIAS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "$KS_PASS" \
+              -keypass "$K_PASS" \
+              -dname "CN=Tower"
+          fi
+
+          BUILD_TOOLS_DIR=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          UNSIGNED_APK=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
+
+          "$BUILD_TOOLS_DIR/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks release.keystore \
+            --ks-key-alias "$K_ALIAS" \
+            --ks-pass "pass:$KS_PASS" \
+            --key-pass "pass:$K_PASS" \
+            --out dist-apk/Tower.apk \
+            "$ALIGNED_APK"
+          rm -f "$ALIGNED_APK" release.keystore dist-apk/*.idsig
+
+      - name: Upload Tower.apk
         uses: actions/upload-artifact@v4
         with:
-          name: Kule-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Tower
+          path: dist-apk/Tower.apk
+          if-no-files-found: error
+          retention-days: 30

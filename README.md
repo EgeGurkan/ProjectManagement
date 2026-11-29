@@ -4,8 +4,7 @@ An interactive, single-file **3D architectural diorama and cloud-connected facil
 
 > **Legal Disclaimer:** This project is created strictly as a non-commercial personal hobby, educational, and 3D WebGL/Three.js visualization experiment. It has **no affiliation, partnership, sponsorship, license, or official connection with Türkiye İş Bankası A.Ş.** or any public/private institution. Users are solely responsible for any content entered or synchronized; never enter confidential corporate data or sensitive personal information (KVKK / GDPR).
 
-> **Live** Use the application directly in your browser with zero installation:
-> [**https://egegurkan.github.io/Tower/**](https://egegurkan.github.io/Tower/)
+**Live:** [https://egegurkan.github.io/Tower/](https://egegurkan.github.io/Tower/)
 
 Built inside a single `index.html` file powered by **Three.js**, every building floor, architectural detail, texture, GLSL shader, and procedural Web Audio soundscape is generated directly in code—requiring zero build tools and zero external 3D asset files, while synchronizing all tasks, notes, reminders, and release changelogs live with an online **Google Sheets / Google Drive** workbook.
 
@@ -129,6 +128,13 @@ No bundlers, Node.js packages, or build steps are required.
 3. **Google Sheets / Apps Script Backend (`google-apps-script-changelog.gs`):**
    - Bound to the online **Tower** Google Spreadsheet containing three tabs: **`Info`** (JSON state key-value store), **`Görevler`** (structured flat task table), and **`Changelogs`** (version history).
    - Deployed as a Google Apps Script Web App with **Execute as: Me** and **Who has access: Anyone (`Herkes`)** to support seamless anonymous read/write synchronization from both local `file://` and GitHub Pages.
+   - **Security note:** with this setting, anyone who knows the Web App URL can read and change the synchronized data. Use it only for non-confidential demo data.
+
+### Android APK
+
+The latest **`Tower.apk`** is available on the [Releases page](https://github.com/EgeGurkan/Tower/releases). The workflow in `.github/workflows/main.yml` builds it on every push to `main` (or manually from the **Actions** tab) and uploads a **`Tower`** artifact that contains a single signed file: **`Tower.apk`**.
+
+To sign every build with the same key (so updates install over earlier versions), add the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without them, each build is signed with a new temporary key.
 
 ---
 
@@ -149,4 +155,19 @@ Core architectural, visual, and organizational parameters live in the `CONFIG` b
 - **3D Engine & Post-Processing:** Three.js (`v0.160.0` via ES Module `importmap`), `WebGLRenderer` (`ACESFilmicToneMapping`, `PCFSoftShadowMap`), `EffectComposer` (`RenderPass`, `SSAOPass`, `OutlinePass`, `UnrealBloomPass`, `SMAAPass`, custom Cyberpunk & Steampunk GLSL passes, and `OutputPass`), plus `InstancedMesh` crowd/traffic rendering and `DataTexture` progressive road-snow shaders.
 - **Audio Engine:** Zero-asset procedural **Web Audio API** synthesizer for ambient layers and polyphonic winter chimes.
 - **Performance Presets:** Full-width **Low / Medium / High** quality selector (defaulting to `15s` idle auto-rotation wait and `5m` day cycle), plus individual toggles for shadows, particles, campus life, and SSAO.
-- **License:** MIT License — see repository license details for educational and hobbyist reuse.
+
+---
+
+## Legal Notice And Disclaimer
+
+- **Independent hobby project:** Kule / Tower is a non-commercial, personal hobby and educational 3D visualization project, developed in the author's own time with the author's own resources. It is **not affiliated with, sponsored by, endorsed by or licensed by Türkiye İş Bankası A.Ş.**, its subsidiaries, or any other public or private institution, and it is not an official product or tool of any of them.
+- **Artistic interpretation:** The buildings, campus, people, roles, departments and events shown are a stylized, procedurally generated artistic interpretation based only on publicly visible architecture. They are not exact plans or real operational information. All characters, names, roles, tasks and sample data are fictional; any resemblance to real persons or internal processes is coincidental.
+- **No confidential information:** The project does not contain, and must not be used to store, confidential, proprietary or internal information of any organization, or personal data of others. Users are solely responsible for any content they enter or synchronize, and for compliance with applicable data-protection laws (including KVKK and GDPR).
+- **Trademarks:** All names, trademarks and logos (including "İş Bankası", "Google Sheets", "Google Drive", "Google Apps Script" and "Three.js") belong to their respective owners and are used only for identification and description. No third-party logos are used.
+- **Third-party services:** Live weather data and the optional Google Sheets / Apps Script synchronization are provided by third-party services under their own terms.
+- **No warranty:** The software is provided **"as is", without warranty of any kind**, express or implied. To the maximum extent permitted by law, the author is not liable for any damages, data loss or other liability arising from its use.
+- **Removal requests:** If you are a rights holder and want something changed or removed, please [open an issue](https://github.com/EgeGurkan/Tower/issues).
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Tower Contributors.
