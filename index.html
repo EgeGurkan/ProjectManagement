@@ -5779,7 +5779,7 @@ const CLOUD={ pulledOnce:false, status:'idle', msg:'Google Drive senkronizasyonu
 function statePayloadObj(){ return { floors:DB.floors, activity:DB.activity, reminders:DB.reminders, team:DB.team, teamVersion:DB.teamVersion }; }
 // Yerleşke anahtarları: her yerleşkenin görev/not/aktivite verisi Google Sheets’te ayrı kayıtta ve ayrı “Görevler” sekmesinde tutulur.
 // Sunucudaki Apps Script bu anahtarları tanımıyorsa (eski sürüm) tüm yerleşkeler tek “state” kaydında, kat anahtarlarıyla ayrışmış olarak saklanır.
-const SITE_CLOUD_KEY={kule:'state',atom:'state_atom',tutom:'state_tutom'};
+const SITE_CLOUD_KEY={kule:'state_kule',atom:'state_atom',tutom:'state_tutom'};
 function siteOfKey(k){ const f=floorByKey.get(k); if(f) return f.isSpace?'kule':(f.tw.site||'kule'); return /^AT-/.test(k)?'atom':/^T(A|B|C|D|E1|E2|E3)-/.test(k)?'tutom':'kule'; }
 function sitePayloadObj(site){ const fl={}; for(const [k,v] of Object.entries(DB.floors)) if(siteOfKey(k)===site) fl[k]=v;
   return { site, floors:fl, activity:DB.activity.filter(a=>siteOfKey(a.floor||'')===site), reminders:DB.reminders.filter(r=>siteOfKey(r.floor||'')===site), team:DB.team, teamVersion:DB.teamVersion }; }
@@ -5866,7 +5866,7 @@ async function cloudPullRaw(kind='state'){ const isState=kind==='state'||kind.st
     if(gv&&gv.rows){
       CLOUD.gvizOnly=true;
       if(kind==='changelog') return JSON.stringify({ ok:true, rows:gv.rows });
-      const stRow=gv.rows.find(r=>r[0]===(isState?kind:'state'))||gv.rows.find(r=>r[0]==='state'), clRow=gv.rows.find(r=>r[0]==='changelog');
+      const stRow=gv.rows.find(r=>r[0]===(isState?kind:'state'))||gv.rows.find(r=>r[0]==='state_kule'||r[0]==='state'), clRow=gv.rows.find(r=>r[0]==='changelog');
       if(stRow){
         return JSON.stringify({ ok:true, key:stRow[0], data_json:stRow[1]||'{}', updated_at:stRow[2]||'', changelog:clRow?clRow[1]:undefined, source:'gviz' });
       }
@@ -6016,7 +6016,7 @@ async function cloudPullState(manual=false){
   if(manual){ CLOUD.status='saving'; CLOUD.msg='⏳ Online ProjectManagement dosyasından okunuyor…'; refreshCloudPill(); }
   try{
     const split=await detectCloudSplit();
-    const txt=await cloudPullRaw('state');
+    const txt=await cloudPullRaw(split?SITE_CLOUD_KEY.kule:'state');
     if(!txt) throw new Error('pull_failed');
     const cl=parseSheetChangelog(txt); if(cl&&cl.length) cachedSheetChangelog=cl;
     let st=extractCloudState(txt);

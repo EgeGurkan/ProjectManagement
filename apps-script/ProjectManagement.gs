@@ -2,14 +2,14 @@
  * ProjectManagement – Google Sheets / Google Drive Bulut Senkronizasyon Web Uygulaması (v1.5)
  * Kule · ATOM · TUTOM: her yerleşkenin verisi ayrı kayıtta ve ayrı görev sekmesinde tutulur.
  *   Info sekmesi:  key | data_json | updated_at | updated_by
- *     state → Kule · state_atom → ATOM · state_tutom → TUTOM · changelog → sürüm notları
+ *     state_kule → Kule · state_atom → ATOM · state_tutom → TUTOM · changelog → sürüm notları
  *   Görev sekmeleri: Görev-Kule · Görev-Atom · Görev-Tutom
  *   Sürüm notları:   Changelogs
- * İstemci tüm isteklerde key=state|state_atom|state_tutom gönderir; key gönderilmezse Kule (state) kullanılır.
+ * İstemci tüm isteklerde key=state_kule|state_atom|state_tutom gönderir; key gönderilmezse (veya eski istemcilerden “state” gelirse) Kule (state_kule) kullanılır.
  */
 const KV_PRIMARY = 'Info';
 const KV_LEGACY = 'Untitled';
-const TASK_SHEETS = { state: 'Görev-Kule', state_atom: 'Görev-Atom', state_tutom: 'Görev-Tutom' };
+const TASK_SHEETS = { state_kule: 'Görev-Kule', state_atom: 'Görev-Atom', state_tutom: 'Görev-Tutom' };
 const CHANGELOG_SHEET = 'Changelogs';
 
 const STATUS_TR = { todo: 'Yapılacak', doing: 'Devam Ediyor', waiting: 'Beklemede', done: 'Tamamlandı' };
@@ -23,7 +23,7 @@ const REV_PRIO = { 'Düşük': 'low', 'Orta': 'med', 'Yüksek': 'high', 'Acil': 
 const REV_DISC = { 'Mimari': 'mimari', 'İnşaat': 'insaat', 'Elektrik': 'elektrik', 'Mekanik': 'mekanik', 'Bakım-Onarım': 'bakim', 'Yönetim': 'yonetim', 'Güvenlik': 'guvenlik', 'Temizlik': 'temizlik', 'Bilgi Teknolojileri': 'bt', 'Diğer': 'diger' };
 const REV_SPACE = { 'Çarşı': 'A-CARSI', '-1 Kat · Yemekhane': 'A-B1', 'Oditoryum': 'A-ODITORYUM', 'Açık Otopark · EV Şarj': 'A-OTOPARK', '-4 Otopark · EV Şarj': 'A-B4', 'Peyzaj · Açık Alan': 'A-PEYZAJ' };
 
-function normKey_(k) { k = String(k || 'state'); return TASK_SHEETS.hasOwnProperty(k) ? k : 'state'; }
+function normKey_(k) { k = String(k || 'state_kule'); if (k === 'state') k = 'state_kule'; return TASK_SHEETS.hasOwnProperty(k) ? k : 'state_kule'; }
 
 function getKvSheet_(ss) {
   let sh = ss.getSheetByName(KV_PRIMARY);
@@ -93,7 +93,7 @@ function extractFlatTasksFromState_(stateObj) {
 
 // Yalnızca Kule (state): Info kaydı boşsa görev sekmesinden katları geri kur (eski davranış)
 function reconstructFloorsFromTasksSheet_(ss) {
-  const sh = ss.getSheetByName(TASK_SHEETS.state) || ss.getSheetByName('Görevler');
+  const sh = ss.getSheetByName(TASK_SHEETS.state_kule) || ss.getSheetByName('Görevler');
   if (!sh || sh.getLastRow() < 2) return {};
   const vals = sh.getDataRange().getValues();
   const floors = {};
@@ -233,7 +233,7 @@ function doGet(e) {
   });
   let stateObj = { floors: {}, activity: [], reminders: [] };
   if (map[key]) { try { stateObj = JSON.parse(map[key]); } catch (err) { } }
-  if (key === 'state' && (!stateObj.floors || Object.keys(stateObj.floors).length === 0)) {
+  if (key === 'state_kule' && (!stateObj.floors || Object.keys(stateObj.floors).length === 0)) {
     const fromTasks = reconstructFloorsFromTasksSheet_(ss);
     if (Object.keys(fromTasks).length > 0) stateObj.floors = fromTasks;
   }
