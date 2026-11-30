@@ -61,7 +61,7 @@ jobs:
           else
             echo "::warning::Signing secrets not set; signing with a temporary key (updates will require uninstalling the previous version)."
             KS_PASS="$(openssl rand -hex 16)"
-            K_ALIAS="tower"
+            K_ALIAS="projectmanager"
             K_PASS="$KS_PASS"
             keytool -genkeypair -noprompt \
               -keystore release.keystore \
