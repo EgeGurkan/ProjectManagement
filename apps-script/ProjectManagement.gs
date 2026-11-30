@@ -1,5 +1,5 @@
 /**
- * ProjectManagement – Google Sheets / Google Drive Bulut Senkronizasyon Web Uygulaması (v1.5)
+ * ProjectManagement – Google Sheets / Google Drive Bulut Senkronizasyon Web Uygulaması (v1.6)
  * Kule · ATOM · TUTOM: her yerleşkenin verisi ayrı kayıtta ve ayrı görev sekmesinde tutulur.
  *   Info sekmesi:  key | data_json | updated_at | updated_by
  *     state_kule → Kule · state_atom → ATOM · state_tutom → TUTOM · changelog → sürüm notları
@@ -128,12 +128,13 @@ function reconstructFloorsFromTasksSheet_(ss) {
   return floors;
 }
 
+const TASK_HEAD0 = { 'Görev-Kule': 'Kule', 'Görev-Atom': 'Atom', 'Görev-Tutom': 'Tutom' };
 function syncTasksTable_(ss, tasks, sheetName) {
   if (!Array.isArray(tasks)) return;
   let sh = ss.getSheetByName(sheetName);
   if (!sh) sh = ss.insertSheet(sheetName);
   sh.clearContents();
-  const rows = [['Kule', 'Kat', 'Kat Adı', 'Görev Başlığı', 'Açıklama', 'Durum', 'Öncelik', 'Disiplin', 'Başlangıç', 'Bitiş', 'Atanan', 'Etiketler', 'Alt Görev', 'Güncelleme']];
+  const rows = [[TASK_HEAD0[sheetName] || 'Kule', 'Kat', 'Kat Adı', 'Görev Başlığı', 'Açıklama', 'Durum', 'Öncelik', 'Disiplin', 'Başlangıç', 'Bitiş', 'Atanan', 'Etiketler', 'Alt Görev', 'Güncelleme']];
   tasks.forEach(t => {
     rows.push([t.tower || '', t.floor || '', t.floorName || '', t.title || '', t.desc || '', t.status || '', t.priority || '', t.disc || '',
       t.start || '', t.due || '', t.assignee || '', t.tags || '', t.checklist || '', t.updated || '']);
