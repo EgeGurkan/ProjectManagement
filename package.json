@@ -1,8 +1,8 @@
 {
-  "name": "kule",
+  "name": "projectmanagement",
   "version": "1.0.0",
   "private": true,
-  "description": "Kule - 3D interaktif kat ve is takip modeli",
+  "description": "ProjectManagement - Kule, ATOM ve TUTOM yerleşkeleri için 3D interaktif kat ve iş takip modeli",
   "scripts": {
     "prepare-web": "node scripts/prepare-web.js",
     "make-icons": "node scripts/make-icons.js"

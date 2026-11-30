@@ -1,4 +1,4 @@
-name: Build Tower.apk
+name: Build ProjectManagement.apk
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
 
-      - name: Sign release APK as Tower.apk
+      - name: Sign release APK as ProjectManagement.apk
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -71,7 +71,7 @@ jobs:
               -validity 10000 \
               -storepass "$KS_PASS" \
               -keypass "$K_PASS" \
-              -dname "CN=Tower"
+              -dname "CN=ProjectManagement"
           fi
 
           BUILD_TOOLS_DIR=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
@@ -84,14 +84,14 @@ jobs:
             --ks-key-alias "$K_ALIAS" \
             --ks-pass "pass:$KS_PASS" \
             --key-pass "pass:$K_PASS" \
-            --out dist-apk/Tower.apk \
+            --out dist-apk/ProjectManagement.apk \
             "$ALIGNED_APK"
           rm -f "$ALIGNED_APK" release.keystore dist-apk/*.idsig
 
-      - name: Upload Tower.apk
+      - name: Upload ProjectManagement.apk
         uses: actions/upload-artifact@v4
         with:
-          name: Tower
-          path: dist-apk/Tower.apk
+          name: ProjectManagement
+          path: dist-apk/ProjectManagement.apk
           if-no-files-found: error
           retention-days: 30

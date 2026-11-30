@@ -1,6 +1,6 @@
-# Kule — 3D Interactive Floor And Task Tracker
+# ProjectManagement — 3D Interactive Floor And Task Tracker (Kule · ATOM · TUTOM)
 
-An interactive, single-file **3D architectural diorama and cloud-connected facility/task management application** modeling three **Kule** towers atop a procedurally generated floating island above the clouds.
+An interactive, single-file **3D architectural diorama and cloud-connected facility/task management application** modeling three campuses — **Kule**, **ATOM** and **TUTOM** — atop a procedurally generated floating island above the clouds. Click the top-left icon to rotate the island between the campuses; the ring road and outer island stay the same while the inner campus, its people, vehicles and animals change.
 
 > **Legal Disclaimer:** This project is created strictly as a non-commercial personal hobby, educational, and 3D WebGL/Three.js visualization experiment. It has **no affiliation, partnership, sponsorship, license, or official connection with Türkiye İş Bankası A.Ş.** or any public/private institution. Users are solely responsible for any content entered or synchronized; never enter confidential corporate data or sensitive personal information (KVKK / GDPR).
 
@@ -9,6 +9,13 @@ An interactive, single-file **3D architectural diorama and cloud-connected facil
 Built inside a single `index.html` file powered by **Three.js**, every building floor, architectural detail, texture, GLSL shader, and procedural Web Audio soundscape is generated directly in code—requiring zero build tools and zero external 3D asset files, while synchronizing all tasks, notes, reminders, and release changelogs live with an online **Google Sheets / Google Drive** workbook.
 
 ---
+
+## Campuses
+
+- **Kule:** Three towers with podium, plaza and landscape (Istanbul European side live weather).
+- **ATOM:** Two-storey podium, 28×35 m floor plate, two stacked three-storey glass boxes with recessed floors and a two-storey crown (+46 m), from the ATOM elevation and floor plans (Ankara live weather).
+- **TUTOM:** Blocks A, B, C (diagonal), D (orange/yellow checker facade), E1, E2 (diagonal) and L-shaped E3 with drop-off loop, diagonal-striped central garden, tennis and volleyball courts, from the TUTOM site plan scaled 0.70 (Istanbul Anatolian side live weather).
+- Each campus has its own Google Sheets record (`state`, `state_atom`, `state_tutom`) and task tab (`Görev-Kule`, `Görev-Atom`, `Görev-Tutom`); see `apps-script/ProjectManagement.gs`.
 
 ## Key Features
 
@@ -53,9 +60,9 @@ Built inside a single `index.html` file powered by **Three.js**, every building 
 
 ### 4. Online Cloud Architecture And Floor Task Management
 
-- **100% Online Data Source (`Tower` Google Sheets):**
+- **100% Online Data Source (`ProjectManagement` Google Sheets):**
   - No tasks or changelogs are hardcoded inside `index.html` or stored in `localStorage` (only local UI/audio preferences and consent status are saved in the browser).
-  - All floors, tasks, Markdown notes, checklists, reminders, activity logs, and release changelogs (`v0.1 – v1.3`) are read from and written to the online **Tower** Google Sheets workbook (`Info`, `Görevler`, and `Changelogs` tabs) via a Google Apps Script Web App (`JSONP`, `POST`, chunked `Base64URL`, and `gviz` fallback—compatible with both local `file://` files and HTTPS hosting).
+  - All floors, tasks, Markdown notes, checklists, reminders, activity logs, and release changelogs (`v0.1 – v1.3`) are read from and written to the online **ProjectManagement** Google Sheets workbook (`Info`, `Görevler`, and `Changelogs` tabs) via a Google Apps Script Web App (`JSONP`, `POST`, chunked `Base64URL`, and `gviz` fallback—compatible with both local `file://` files and HTTPS hosting).
   - **Pre-Add Cloud Refresh:** Clicking **New Task (`Yeni görev`)** automatically refreshes state from Google Drive first so concurrent updates are never overwritten.
   - **Auto-Sync Interval:** Synchronizes automatically every **5 minutes** by default (configurable from `1–120` minutes in Settings), alongside manual **Load From Drive** and **Write To Drive Now** actions.
 - **Interactive Floor Drawer & Shared Spaces (`A`):** Manage tasks, pinned Markdown sticky notes (with live preview), color tags, and chronological activity timelines across all tower floors and campus spaces (*Çarşı, -1 Cafeteria, Auditorium, Open Parking/EV, -4 Garage, Landscape*). Executive floors (`36–38`) carry restricted-access badges.
@@ -126,13 +133,13 @@ No bundlers, Node.js packages, or build steps are required.
    python -m http.server 8000
    ```
 3. **Google Sheets / Apps Script Backend (`google-apps-script-changelog.gs`):**
-   - Bound to the online **Tower** Google Spreadsheet containing three tabs: **`Info`** (JSON state key-value store), **`Görevler`** (structured flat task table), and **`Changelogs`** (version history).
+   - Bound to the online **ProjectManagement** Google Spreadsheet containing three tabs: **`Info`** (JSON state key-value store), **`Görevler`** (structured flat task table), and **`Changelogs`** (version history).
    - Deployed as a Google Apps Script Web App with **Execute as: Me** and **Who has access: Anyone (`Herkes`)** to support seamless anonymous read/write synchronization from both local `file://` and GitHub Pages.
    - **Security note:** with this setting, anyone who knows the Web App URL can read and change the synchronized data. Use it only for non-confidential demo data.
 
 ### Android APK
 
-The latest **`Tower.apk`** is available on the [Releases page](https://github.com/EgeGurkan/Tower/releases). The workflow in `.github/workflows/main.yml` builds it on every push to `main` (or manually from the **Actions** tab) and uploads a **`Tower`** artifact that contains a single signed file: **`Tower.apk`**.
+The latest **`ProjectManagement.apk`** is available on the [Releases page](https://github.com/EgeGurkan/Tower/releases). The workflow in `.github/workflows/main.yml` builds it on every push to `main` (or manually from the **Actions** tab) and uploads a **`ProjectManagement`** artifact that contains a single signed file: **`ProjectManagement.apk`**.
 
 To sign every build with the same key (so updates install over earlier versions), add the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without them, each build is signed with a new temporary key.
 

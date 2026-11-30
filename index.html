@@ -26,7 +26,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Kule</title>
+<title>ProjectManagement</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,6 +76,10 @@ kbd{font-family:ui-monospace,Consolas,monospace;font-size:11px;padding:1px 6px;b
 .brand svg{width:30px;height:30px}
 .brand b{display:block;font-size:14px;letter-spacing:.2px}
 .brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.brand.site-switch{cursor:pointer;border-radius:10px;padding:2px 8px 2px 2px;margin-left:-2px;transition:background .15s,box-shadow .15s;user-select:none}
+.brand.site-switch:hover{background:rgba(127,211,255,.09);box-shadow:inset 0 0 0 1px rgba(127,211,255,.22)}
+.brand.site-switch:active{transform:translateY(1px)}
+.brand.site-switch:focus-visible{outline:2px solid #7fd3ff;outline-offset:2px}
 .tb-group{display:flex;align-items:center;gap:6px;flex:none}
 .tb-label{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;margin-right:2px}
 .tb-sep{width:1px;height:28px;background:var(--line);flex:none}
@@ -489,11 +493,18 @@ body.world-locked canvas#scene,body.world-locked #topbar,body.world-locked #view
     <path d="M22 86 Q75 104 128 86 L112 104 L96 128 L84 120 L76 146 L66 122 L52 130 L40 106 Z" fill="url(#ldRock)"/>
     <ellipse cx="75" cy="84" rx="54" ry="15" fill="#6aa84f"/><ellipse cx="75" cy="82" rx="50" ry="12.5" fill="#86b552"/>
     <ellipse cx="103" cy="85" rx="8" ry="3" fill="#2f7aa0"/>
-    <rect x="48" y="46" width="12" height="36" rx="1.5" fill="url(#ldGlass)"/><rect x="62" y="52" width="12" height="30" rx="1.5" fill="url(#ldGlass)"/>
+    <g class="ld-site" data-n="Kule"><rect x="48" y="46" width="12" height="36" rx="1.5" fill="url(#ldGlass)"/><rect x="62" y="52" width="12" height="30" rx="1.5" fill="url(#ldGlass)"/>
     <rect x="80" y="24" width="15" height="58" rx="2" fill="url(#ldGlass)"/><rect x="85" y="14" width="1.4" height="11" fill="#ddd"/><rect x="86.4" y="14" width="6" height="4" fill="#e30a17"/>
-    <rect x="44" y="74" width="62" height="8" rx="1.5" fill="#cdb38c"/>
+    <rect x="44" y="74" width="62" height="8" rx="1.5" fill="#cdb38c"/></g>
+    <g class="ld-site" data-n="ATOM" style="display:none"><rect x="46" y="70" width="58" height="12" rx="1.5" fill="#e0d6c0"/><rect x="46" y="76" width="58" height="6" fill="#5d7f9c"/>
+      <rect x="62" y="58" width="26" height="12" fill="#33465a"/><rect x="60" y="46" width="30" height="12" fill="url(#ldGlass)"/><rect x="62" y="43" width="26" height="3" fill="#33465a"/><rect x="60" y="31" width="30" height="12" fill="url(#ldGlass)"/><rect x="63" y="23" width="24" height="8" fill="url(#ldGlass)"/><rect x="71" y="19" width="8" height="4" fill="#2c3138"/><rect x="73" y="31" width="4" height="27" fill="#1d2228"/></g>
+    <g class="ld-site" data-n="TUTOM" style="display:none"><rect x="40" y="58" width="34" height="24" rx="1" fill="#4f6f88"/><rect x="40" y="56" width="34" height="3" fill="#e8e5df"/>
+      <rect x="76" y="54" width="34" height="28" rx="1" fill="#e2892f"/><rect x="80" y="58" width="5" height="4" fill="#f0b440"/><rect x="90" y="64" width="5" height="4" fill="#cdc7bb"/><rect x="99" y="58" width="5" height="4" fill="#f0b440"/><rect x="84" y="70" width="5" height="4" fill="#4f6f88"/><rect x="96" y="72" width="5" height="4" fill="#d2672a"/>
+      <rect x="76" y="52" width="34" height="3" fill="#e8e5df"/><rect x="58" y="46" width="30" height="14" rx="1" fill="#5f9097" transform="rotate(-12 73 53)"/><rect x="44" y="74" width="62" height="8" rx="1.5" fill="#e2ddd3"/></g>
     <circle cx="36" cy="80" r="5" fill="#4f8a3a"/><circle cx="115" cy="78" r="4.5" fill="#3f7a3a"/><circle cx="28" cy="84" r="3.5" fill="#5f9a43"/>
   </svg></div>
+  <div id="ld-site-name" style="font-weight:700;letter-spacing:.5px;color:#e9eef8;margin:-6px 0 10px;font-size:15px">Kule</div>
+  <script>(function(){ var i=0; var t=setInterval(function(){ var gs=document.querySelectorAll("#loader .ld-site"); if(!gs.length){ clearInterval(t); return; } i=(i+1)%gs.length; gs.forEach(function(g,k){ g.style.display=k===i?"":"none"; }); var n=document.getElementById("ld-site-name"); if(n) n.textContent=gs[i].getAttribute("data-n"); var l=document.getElementById("loader"); if(l&&l.classList.contains("done")) clearInterval(t); },1000); })();</script>
   <div id="loader-msg" class="ld-msgs">
     <span style="animation-delay:0s">Uçan ada hazırlanıyor…</span>
     <span style="animation-delay:1.1s">Teknik ekip göreve çağrılıyor…</span>
@@ -615,7 +626,7 @@ body.world-locked canvas#scene,body.world-locked #topbar,body.world-locked #view
       <rect x="18" y="3" width="8" height="25" rx="1.5" fill="url(#lg1)"/><line x1="22" y1="0.5" x2="22" y2="3" stroke="#7fd3ff" stroke-width="1.2"/>
       <rect x="5" y="11" width="5.5" height="17" rx="1.2" fill="url(#lg1)" opacity=".8"/><rect x="11.5" y="11" width="5.5" height="17" rx="1.2" fill="url(#lg1)" opacity=".8"/>
       <path d="M2 28.5h28" stroke="#9fb3d1" stroke-width="1.5" stroke-linecap="round"/></svg>
-    <div><b>Kule</b><small>Kat & İş Takibi</small></div>
+    <div><b>Kule</b><small>ProjectManagement</small></div>
   </div>
   <div class="tb-sep"></div>
   <div class="tb-group">
@@ -743,7 +754,7 @@ const CONFIG = {
   life: { personScale:1.7, carScale:1.45 },          // diorama ölçeğinde insan / araç büyütmesi
   // Bina yönetim ekibi (görev dağılımı, otomatik atama ve kişiselleştirilmiş yorumlar için).
   // disc: sorumlu olduğu disiplinler → mimari, insaat, elektrik, mekanik, bakim, yonetim, guvenlik, temizlik, bt, diger
-  // Ekip listesi kodda tutulmaz: online Tower Google Sheets dosyasındaki state.team alanından yüklenir.
+  // Ekip listesi kodda tutulmaz: online ProjectManagement Google Sheets dosyasındaki state.team alanından yüklenir.
   // Her üye: { name, role, group, disc:[...], about:['{n} hakkında yorum'], quotes:['kendi sözü'] }
   team: [],
   // Ekip listesini değiştirdiğinizde bu sayıyı artırın: kayıtlı verideki ekip, aynı isimli üyeler
@@ -833,18 +844,28 @@ function fbm(x,y,o=4){let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=a*vnoise(x*f,
 const lerp=(a,b,t)=>a+(b-a)*t;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const smooth=(e0,e1,x)=>{const t=clamp((x-e0)/(e1-e0),0,1);return t*t*(3-2*t);};
+// Yerleşke (ana halka yolun içi) seçimi: Kule · ATOM · TUTOM – bkz. “YERLEŞKELER”
+let CUR_SITE='kule';
+const SITE_ORDER=['kule','atom','tutom'], SITE_LAYER={kule:1,atom:2,tutom:3};
+const SITE_META={kule:{name:'Kule',sub:'Kat & İş Takibi'},atom:{name:'ATOM',sub:'Kat & İş Takibi'},tutom:{name:'TUTOM',sub:'Kat & İş Takibi'}};
+const RING_IN={a:CONFIG.ring.a-7.5,b:CONFIG.ring.b-7.5,cz:CONFIG.ring.cz};   // halka yolun iç kenarından 3 m içerisi
+const GATE_KEEP=[[77,69,94,92],[-97,69,-81,92]];                              // iki kavşak ağzı (beyaz yol uçları + bariyerler) ortak kalır
+function innerE(x,z){ return Math.hypot(x/RING_IN.a,(z-RING_IN.cz)/RING_IN.b); }
+const KULE_ONLY=[[14,95,24.5,107],[-102,-74,-88,-60]];                 // Kule patikalarının halka yola inen uçları: diğer yerleşkelerde gizli
+function siteBlend(x,z){ return smooth(.975,1.012,innerE(x,z)); }  // 0: yerleşke düz zemini, 1: ortak (Kule) arazisi
+function inSiteZone(x,z){ for(const r of KULE_ONLY) if(x>r[0]&&x<r[2]&&z>r[1]&&z<r[3]) return true; for(const r of GATE_KEEP) if(x>r[0]&&x<r[2]&&z>r[1]&&z<r[3]) return false; return innerE(x,z)<1; }
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const UP=V(0,1,0), DOWN=V(0,-1,0);
 const isTouch = matchMedia('(pointer:coarse)').matches;
 const isMobile = isTouch && Math.min(screen.width,screen.height) < 900;
 const col = h => new THREE.Color(h);
 
-/* ===================== Veri – yalnızca arayüz tercihleri yerelde, tüm görev/not/changelog verileri online Tower dosyasından ===================== */
+/* ===================== Veri – yalnızca arayüz tercihleri yerelde, tüm görev/not/changelog verileri online ProjectManagement dosyasından ===================== */
 const LS_PREFS_KEY='kule.prefs.v1', LS_KEY='kule.data.v2', LS_BACKUP='kule.backup.v2', LS_OLD_KEY=['is','Kuleleri.data.v2'].join(''), LS_OLD_BACKUP=['is','Kuleleri.backup.v2'].join(''), CONSENT_KEY='kule.consent.v1', SCHEMA_VERSION=1;
 const DEFAULT_CLOUD_URL='https://script.google.com/macros/s/AKfycbwOp3C7jBNw_sMh7ptoCyTMyHR81y0bwyMrdXgOVN3mP-v2qN15067OsYKCIPtnsV5b4w/exec';
 const DEFAULT_SETTINGS = { quality: isMobile?'low':'high', shadows:true, particles:true, life:true, me:'', remindSound:true, autoRotate:true, ssao:false, sound:true, volume:0.05, music:true, musicVolume:0.05, autoMinutes:5, idleSeconds:15, holidayFlag:'auto', cloudSync:true, cloudMinutes:5, cloudUrl:DEFAULT_CLOUD_URL };
 function getStoredConsent(){ try{ const r=localStorage.getItem(CONSENT_KEY); if(!r) return null; const j=JSON.parse(r); return j&&j.accepted?j:null; }catch(e){ return null; } }
-function defaultView(){ return { time:'day', weather:'clear', style:'normal', blenderSub:'material', wireOverlay:false, viewMode:'normal', heatMetric:'open', camera:null }; }
+function defaultView(){ return { site:'kule', time:'day', weather:'clear', style:'normal', blenderSub:'material', wireOverlay:false, viewMode:'normal', heatMetric:'open', camera:null }; }
 function defaultTeam(){ return CONFIG.team.map(m=>({id:'tm'+Math.random().toString(36).slice(2,8),...m,disc:[...m.disc]})); }
 function defaultDB(){ return { schema:SCHEMA_VERSION, floors:{}, activity:[], reminders:[], team:defaultTeam(), teamVersion:CONFIG.teamVersion, settings:{...DEFAULT_SETTINGS,_v10:1,_v11:1,_v12:1,_v13:1}, view:defaultView() }; }
 function saveLocalPrefs(){
@@ -854,7 +875,7 @@ function loadDB(){
   const base=defaultDB();
   try{
     const raw=localStorage.getItem(LS_PREFS_KEY)||localStorage.getItem(LS_KEY)||localStorage.getItem(LS_OLD_KEY);
-    // Eski yerel görev/yedek kayıtlarını temizle: tüm görevler ve changelogs yalnızca online Tower dosyasından çekilir
+    // Eski yerel görev/yedek kayıtlarını temizle: tüm görevler ve changelogs yalnızca online ProjectManagement dosyasından çekilir
     try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_BACKUP); localStorage.removeItem(LS_OLD_KEY); localStorage.removeItem(LS_OLD_BACKUP); }catch(e){}
     if(!raw) return null;
     const d=JSON.parse(raw);
@@ -1138,7 +1159,7 @@ function addNeonRing(pts,y,arr,out=.35){ const P=insetPlan(pts,-out); for(let i=
 function buildTowers(){
   const geoCache=new Map();
   let seed=1;
-  for(const tw of CONFIG.towers){
+  for(const tw of CONFIG.towers){ if(tw.custom) continue;
     const [tx,tz]=tw.pos; const info={tw, floors:[], x:tx, z:tz, half:tw.half, top:0};
     towerInfo[tw.id]=info;
     const C={ stone:col(tw.colors.stone), glass:col(tw.colors.glass), spandrel:col(tw.colors.spandrel), mullion:col(tw.colors.mullion), reveal:col(tw.colors.stone).multiplyScalar(.82) };
@@ -1389,7 +1410,8 @@ function edgeR(th){ return ellipseR(th,IS.rx,IS.rz)*(1+.045*Math.sin(3*th+ph[0])
 function normR(x,z){ return Math.hypot(x,z)/edgeR(Math.atan2(z,x)); }
 function sdRoundRect(x,z,hx,hz,r){ const qx=Math.abs(x)-hx+r, qz=Math.abs(z)-hz+r; return Math.hypot(Math.max(qx,0),Math.max(qz,0))+Math.min(Math.max(qx,qz),0)-r; }
 function plazaD(x,z){ return sdRoundRect(x-PL.cx,z-PL.cz,PL.hx,PL.hz,PL.r); }
-function terrainH(x,z){
+function terrainH(x,z){ const h0=terrainH0(x,z); if(CUR_SITE==='kule') return h0; return lerp(.35,h0,siteBlend(x,z)); }
+function terrainH0(x,z){
   const t=normR(x,z); let h=.35;
   const pm=smooth(-2,22,plazaD(x,z));
   const hill=fbm(x*.011+3,z*.011-7,4); h+= Math.pow(hill,1.4)*9*pm*smooth(.3,.62,t);
@@ -1426,7 +1448,7 @@ const siteZones=[{x:SITE.roundabout.x,z:SITE.roundabout.z,r:SITE.roundabout.r+10
 const NAV_RECTS=[];
 function navBox(x0,z0,x1,z1){ NAV_RECTS.push([Math.min(x0,x1),Math.min(z0,z1),Math.max(x0,x1),Math.max(z0,z1)]); }
 function navRot(x,z,hw,hd,rot=0){ const c=Math.abs(Math.cos(rot)), s=Math.abs(Math.sin(rot)); const ex=hw*c+hd*s, ez=hw*s+hd*c; navBox(x-ex,z-ez,x+ex,z+ez); }
-for(const t of CONFIG.towers) navBox(t.pos[0]-t.half,t.pos[1]-t.half,t.pos[0]+t.half,t.pos[1]+t.half);
+for(const t of CONFIG.towers) if(!t.custom) navBox(t.pos[0]-t.half,t.pos[1]-t.half,t.pos[0]+t.half,t.pos[1]+t.half);
 for(const [cx,cz,hx,hz,,open] of CONFIG.podium.blocks) if(!open) navBox(cx-hx,cz-hz,cx+hx,cz+hz); // açık zemin katlı blok: altından geçilir
 navBox(SITE.garage.x0,SITE.garage.z0,SITE.garage.x1,SITE.garage.z1);
 // oturma yerleri (bank, sandalye): insanlar gelip oturur. {x,z,y:oturak üstü,yaw:bakış,zone,app:yaklaşma noktası}
@@ -1522,8 +1544,9 @@ function buildVines(P,count,r,scale=1){
 
 const islandGroup=new THREE.Group(); scene.add(islandGroup);
 // Gömülü yemekhane avlusu: zemin yüzeyinde avlu dikdörtgeni boşaltılır (avlu tabanı ve istinat duvarları ayrıca kurulur)
+const COURT_HOLE={value:new THREE.Vector4(CONFIG.site.court.x0,CONFIG.site.court.z0,CONFIG.site.court.x1,CONFIG.site.court.z1)};
 function addCourtHole(m){ const C=CONFIG.site.court, prev=m.onBeforeCompile;
-  m.onBeforeCompile=sh=>{ prev(sh); sh.uniforms.uHole={value:new THREE.Vector4(C.x0,C.z0,C.x1,C.z1)};
+  m.onBeforeCompile=sh=>{ prev(sh); sh.uniforms.uHole=COURT_HOLE;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vHoleP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHoleP=(modelMatrix*vec4(transformed,1.0)).xz;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vHoleP; uniform vec4 uHole;').replace('void main() {','void main() {\nif(vHoleP.x>uHole.x&&vHoleP.x<uHole.z&&vHoleP.y>uHole.y&&vHoleP.y<uHole.w) discard;'); };
   m.customProgramCacheKey=()=> 'envMatHole'; }
@@ -1537,10 +1560,10 @@ function buildIsland(){
     soil:9, depthFn:th=>IS.depth*(.6+.55*Math.pow(fbm(Math.cos(th)*1.6+7,Math.sin(th)*1.6+3,3),1.5))+IS.depth*.45*Math.pow(Math.max(0,Math.sin(th*7+1.3)),14),
     depthMax:IS.depth*1.3, off:[18,-12], s:4.2, stalactites:18, stalLen:[25,85], stalRad:[5,13], seed:11 };
   const under=new THREE.Mesh(buildUnderside(UP_),envMat({vertexColors:true,roughness:.92,flatShading:true}));
-  islandGroup.add(under);
+  under.userData.keepOuter=true; islandGroup.add(under);
   const roots=new THREE.Mesh(buildRoots(UP_,isMobile?42:76,mulberry32(5),1),envMat({color:'#3f2b1d',roughness:1,flatShading:true},{noSnow:true}));
   const vines=new THREE.Mesh(buildVines(UP_,isMobile?44:82,mulberry32(15),1),envMat({color:'#3f2b1d',roughness:1,flatShading:true},{noSnow:true}));
-  islandGroup.add(roots,vines);
+  roots.userData.keepOuter=vines.userData.keepOuter=true; islandGroup.add(roots,vines);
 }
 
 /* ---- Yollar, havuz, dere, şelale ---- */
@@ -1635,7 +1658,7 @@ function buildPaths(){
       };
       rmat.customProgramCacheKey=()=>'ringRoadSnow2';
       const road=new THREE.Mesh(rb.geo,rmat); road.material.polygonOffset=true; road.material.polygonOffsetFactor=-3; road.material.polygonOffsetUnits=-3;
-      road.receiveShadow=true; islandGroup.add(road); }
+      road.receiveShadow=true; road.userData.keepOuter=true; islandGroup.add(road); }
     else { { // patikanın halka yol asfaltı altında kalan ucu biraz gömülür: yol kenarında ince şerit gibi görünmesin
         // dik etek duvarları polygonOffset ile asfaltın önüne geçip ince çizgi gibi görünüyordu: yol altında etekler sıfır yükseklikte
         const {a,b,cz,width}=CONFIG.ring, pa=rb.geo.attributes.position, C=pa.count/rb.points.length;
@@ -2608,6 +2631,410 @@ function helipadTex(){ const c=document.createElement('canvas'); c.width=c.heigh
 await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
 buildTowers(); buildPodium(); buildIsland(); buildPaths(); buildWater(); buildVegetation(); buildLamps(); buildSiteDetails(); buildTrashBins(); carveTerrain(); buildSpaces(); buildHolidayFlag(); buildSatellites(); buildFallingDebris();
 
+/* ==========================================================================
+   YERLEŞKELER: Kule · ATOM · TUTOM
+   Sol üstteki simgeye basınca ada içi (ana halka yolun içi) yerleşke değişir: Kule → ATOM → TUTOM → Kule.
+   Halka yol, ada kenarı, gölet, şelaleler ve dış peyzaj ortaktır; insanlar, araçlar ve hayvanlar
+   her yerleşkede aynı kurallarla (girişler, yürüyüş rotaları, oturaklar, otoparklar) yaşar.
+   • ATOM  (atom görünüş.dwg + atom kat planları.dxf): iki katlı geniş podyum (zemin + 1. kat), 28×35 m kat plakası,
+     2. kat çekme, 3–5 ve 7–9. katlar iki adet konsol cam kutu, 6. kat çekme ara kat, 10–11. katlar çekme taç, çatı +46.
+   • TUTOM (TUTOM Vaziyet.dwg): A, B, C (çapraz), D (turuncu/sarı kareli cephe) blokları + doğu kütleleri E1, E2 (çapraz), E3 (avlulu);
+     vaziyet planı 0.70 ölçekle adaya oturtuldu (kat yükseklikleri gerçek ölçüde).
+   ========================================================================== */
+const siteGroups={atom:new THREE.Group(),tutom:new THREE.Group()};
+for(const k in siteGroups){ siteGroups[k].name='site-'+k; scene.add(siteGroups[k]); }
+const siteNeon={atom:{a:[],b:[]},tutom:{a:[],b:[]}};
+const SITE_DATA={};
+const SITE_TREES={atom:[],tutom:[]};
+let siteSeed=500;
+const rectPts=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+function rotPts(pts,cx,cz,rot){ const c=Math.cos(rot), s=Math.sin(rot); return pts.map(([x,z])=>[cx+x*c+z*s, cz-x*s+z*c]); }
+// halka yola yakın yerleşke yolları/sahaları: altındaki arazi yol seviyesinin biraz altına oyulur (kaba arazi üçgenleri yolu örtmesin)
+const SITE_FOOT={atom:[],tutom:[]}; let SITE_BUILDING=null;
+function siteGrid(x0,z0,x1,z1,inside,y,uv){ if(SITE_BUILDING) SITE_FOOT[SITE_BUILDING].push({hit:(x,z)=>x>x0-2.6&&x<x1+2.6&&z>z0-2.6&&z<z1+2.6&&(!inside||inside(Math.min(x1-.01,Math.max(x0+.01,x)),Math.min(z1-.01,Math.max(z0+.01,z)))),y}); const nx=Math.max(1,Math.ceil(x1-x0)), nz=Math.max(1,Math.ceil(z1-z0)), cx=(x1-x0)/nx, cz=(z1-z0)/nz, P=[], U=[], I=[];
+  const vid=new Map(), V_=(i,j)=>{ const k=i*100000+j; if(vid.has(k)) return vid.get(k); const x=x0+i*cx, z=z0+j*cz; P.push(x,Math.max(y,siteGroundH(x,z)+.07),z); U.push(...(uv?uv(x,z):[x,-z])); vid.set(k,P.length/3-1); return P.length/3-1; };
+  for(let i=0;i<nx;i++) for(let j=0;j<nz;j++){ if(inside&&!inside(x0+(i+.5)*cx,z0+(j+.5)*cz)) continue; const a=V_(i,j), b=V_(i+1,j), c=V_(i+1,j+1), d=V_(i,j+1); I.push(a,d,b, b,d,c); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2)); g.setIndex(I); g.computeVertexNormals(); return g; }
+function ptInPoly(x,z,P){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [xi,zi]=P[i],[xj,zj]=P[j]; if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi)) c=!c; } return c; }
+function siteFlat(site,pts,mat,y){
+  if(pts.some(([x,z])=>siteBlend(x,z)>0)){ const xs=pts.map(p=>p[0]), zs=pts.map(p=>p[1]);
+    const m=new THREE.Mesh(siteGrid(Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs),pts.length===4&&new Set(xs).size===2&&new Set(zs).size===2?null:(x,z)=>ptInPoly(x,z,pts),y),mat); m.receiveShadow=true; siteGroups[site].add(m); return m; }
+  const sh=new THREE.Shape(pts.map(([x,z])=>new THREE.Vector2(x,-z)));
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-Math.PI/2),mat); m.position.y=y; m.receiveShadow=true; siteGroups[site].add(m); return m; }
+function siteGroundH(x,z){ const w=siteBlend(x,z); return lerp(.35,terrainH0(x,z),w)+.2*w; }
+function sitePath(site,pts,w,mat){ const seg=[];
+  SITE_FOOT[site].push({hit:(x,z)=>{ for(let i=0;i<pts.length-1;i++){ const [ax,az]=pts[i],[bx,bz]=pts[i+1], dx=bx-ax, dz=bz-az, t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz),0,1); if(Math.hypot(x-ax-dx*t,z-az-dz*t)<w/2+2.6) return true; } return false; },y:.385});
+  for(let i=0;i<pts.length-1;i++){ const [x0,z0]=pts[i],[x1,z1]=pts[i+1], n=Math.max(1,Math.ceil(Math.hypot(x1-x0,z1-z0))); for(let k=i?1:0;k<=n;k++) seg.push([x0+(x1-x0)*k/n,z0+(z1-z0)*k/n]); }
+  const P=[], UV=[], I=[];
+  seg.forEach((p,i)=>{ const a=seg[Math.max(0,i-1)], b=seg[Math.min(seg.length-1,i+1)], dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz)||1, nx=-dz/l*w/2, nz=dx/l*w/2;
+    for(const sg of [-1,1]){ const x=p[0]+nx*sg, z=p[1]+nz*sg; P.push(x,Math.max(.385,siteGroundH(x,z)+.07),z); UV.push(x,-z); } });
+  for(let i=0;i<seg.length-1;i++){ const a=i*2; I.push(a,a+1,a+2, a+1,a+3,a+2); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2)); g.setIndex(I); g.computeVertexNormals();
+  if(g.attributes.normal.getY(0)<0){ for(let i=0;i<I.length;i+=3){ const t=I[i+1]; I[i+1]=I[i+2]; I[i+2]=t; } g.setIndex(I); g.computeVertexNormals(); }
+  const m=new THREE.Mesh(g,mat); m.receiveShadow=true; siteGroups[site].add(m); return m; }
+// eksen hizalı olmayan (döndürülmüş) bir dikdörtgeni yürüyüş engeli olarak birkaç küçük kutuya böler
+function navRotRect(list,cx,cz,hx,hz,rot,parts){ const c=Math.cos(rot), s=Math.sin(rot), n=parts||Math.max(1,Math.round(hx/hz));
+  for(let k=0;k<n;k++){ const t=-hx+hx/n*(2*k+1), px=cx+t*c, pz=cz-t*s, h=hx/n, ex=h*Math.abs(c)+hz*Math.abs(s), ez=h*Math.abs(s)+hz*Math.abs(c);
+    list.push([px-ex*.92,pz-ez*.92,px+ex*.92,pz+ez*.92]); } }
+
+/* ---- Kareli (turuncu / sarı / gri panel + cam) cephe – TUTOM D blok ---- */
+const CHECK_PAL=['#e2892f','#f0b440','#d2672a','#cdc7bb','#8d9196','#e9a23b','#b9b3a8'];
+function checkerStorey(gb,pts,y0,h,C,seed){
+  const r=mulberry32(seed*977+13); let wid=0;
+  for(let i=0;i<pts.length;i++){ const F=edgeFrame(pts[i],pts[(i+1)%pts.length]); if(F.L<.3) continue;
+    boxE(gb,F,0,F.L,-.3,.14,y0,y0+.45,C.stone,M_STONE);
+    const nb=Math.max(1,Math.round(F.L/1.5)), bw=F.L/nb;
+    for(let b=0;b<nb;b++){ const t0=b*bw, t1=t0+bw;
+      if(r()<.46){ quadE(gb,F,t0,t1,y0+.45,y0+h,-.06,C.glass,[1,wid++,0]); }
+      else quadE(gb,F,t0,t1,y0+.45,y0+h,.03,col(CHECK_PAL[Math.floor(r()*CHECK_PAL.length)]).multiplyScalar(.92+r()*.16),M_STONE);
+      if(b>0) boxE(gb,F,t0-.05,t0+.05,-.1,.1,y0+.45,y0+h,C.mullion,M_STONE,false,false); }
+  }
+  gb.poly(pts.map(p=>V(p[0],y0+h,p[1])),UP,C.stone,M_SLAB); gb.poly(pts.map(p=>V(p[0],y0,p[1])),DOWN,C.stone,M_SLAB);
+}
+/* ---- Çatı: parapet + mekanik üniteler (fotoğraflardaki gibi gri tesisat kutuları) ---- */
+function roofKit(gb,wings,y,C,seed,opts={}){
+  const r=mulberry32(seed);
+  for(const [ox,oz,hx,hz] of wings){ ringSlab(gb,octPlan(hx,hz,0,ox,oz),y,opts.parapet??1.0,C.stone,.12);
+    const n=opts.units??Math.max(1,Math.round(hx*hz/95));
+    for(let k=0;k<n;k++){ const w=1.2+r()*2.6, d=1.2+r()*2.6, hh=1.0+r()*2.0; if(hx<w+2||hz<d+2) continue;
+      const x=ox+(r()*2-1)*(hx-w-1.4), z=oz+(r()*2-1)*(hz-d-1.4); if(opts.avoid&&Math.hypot(x-opts.avoid[0],z-opts.avoid[1])<opts.avoid[2]+Math.max(w,d)) continue;
+      ringSlab(gb,octPlan(w,d,0,x,z),y,hh,col(r()<.55?'#c3c6ca':'#8e949a'),0); } }
+  return y+(opts.parapet??1.0);
+}
+/* ---- Yerleşke binası: her kat seçilebilir (görev/not), içi boş kat kabukları ---- */
+function siteTower(site,def){
+  const L0=def.levels[0], half0=Math.min(L0.hx,L0.hz);
+  const tw={id:def.id,name:def.name,site,custom:true,pos:[def.cx,def.cz],half:half0,chamfer:0,setbacks:[],floors:def.levels.length,firstNo:L0.no,labels:{}};
+  CONFIG.towers.push(tw);
+  const info={tw,floors:[],x:def.cx,z:def.cz,half:half0,top:0}; towerInfo[tw.id]=info;
+  const grp=siteGroups[site], rot=def.rot||0, neon=siteNeon[site];
+  let y=def.y0||0;
+  def.levels.forEach((L,i)=>{
+    if(L.label) tw.labels[L.no]=L.label;
+    const gb=new GeoBuilder(), wings=L.wings||[[0,0,L.hx,L.hz]];
+    for(const [ox,oz,hx,hz] of wings){ const pts=octPlan(hx,hz,0,ox,oz);
+      if(L.kind==='checker') checkerStorey(gb,pts,0,L.h,L.C,siteSeed+i*7); else buildStorey(gb,pts,0,L.h,L.st,L.C,0);
+      if(L.band) ringSlab(gb,pts,L.h-L.band,L.band,L.C.band||L.C.stone,.18);
+      const wp=rotPts(pts,def.cx,def.cz,rot); if(i===0||L.neon) addNeonRing(wp,y,neon.b); for(const p of insetPlan(wp,-.35)) neon.a.push(p[0],y,p[1],p[0],y+L.h,p[1]); }
+    const mat=makeTowerMaterial(siteSeed++*1.618%97);
+    const mesh=new THREE.Mesh(gb.build(),mat); mesh.position.set(def.cx,y,def.cz); mesh.rotation.y=rot; mesh.castShadow=true; mesh.receiveShadow=true;
+    const key=floorKey(tw.id,L.no), label=floorLabel(tw,L.no);
+    mesh.userData={kuleId:tw.id,katNo:L.no,key,isFloor:true,siteTag:site}; mesh.name=`${tw.name} – ${label}`; grp.add(mesh);
+    const hx=Math.max(...wings.map(w=>Math.abs(w[0])+w[2])), hz=Math.max(...wings.map(w=>Math.abs(w[1])+w[3]));
+    const f={key,tw,no:L.no,idx:i,label,mesh,mat,U:mat.userData.U,y0:y,h:L.h,half:Math.min(hx,hz),hx,hz,ch:0,pop:0,dim:0,hl:0,indicator:null,site};
+    floors.push(f); floorByKey.set(key,f); info.floors.push(f); y+=L.h;
+  });
+  info.bodyTop=y;
+  if(def.roof){ const gb=new GeoBuilder(); const top=def.roof(gb,y);
+    const crown=new THREE.Mesh(gb.build(),makeTowerMaterial(siteSeed++*2.3%89,{flood:1,windows:false}));
+    crown.position.set(def.cx,0,def.cz); crown.rotation.y=rot; crown.castShadow=true; crown.receiveShadow=true; crown.userData={blocker:true,siteTag:site};
+    grp.add(crown); raycastBlockers.push(crown); info.crown=crown; y=top; }
+  info.crownTop=y; info.top=y;
+  const lw=def.levels[def.levels.length-1].wings||[[0,0,def.levels[def.levels.length-1].hx,def.levels[def.levels.length-1].hz]];
+  for(const [ox,oz,hx,hz] of lw) addNeonRing(rotPts(octPlan(hx,hz,0,ox,oz),def.cx,def.cz,rot),info.bodyTop,neon.a,.5);
+  return info;
+}
+/* ---- Peyzaj kiti: ağaç, bank, kafe masası, sigara sundurması, çöp kutusu, lamba, otopark ---- */
+function siteTrees(site,list){ // list: [x,z,scale,type(0 yapraklı,1 kozalaklı)]
+  list=list.filter(([x,z])=>innerE(x,z)<.95); const n=list.length; if(!n) return;
+  const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.28,.45,1,6).translate(0,.5,0),envMat({color:'#ffffff',roughness:.95}),n);
+  const blobs=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),envMat({color:'#ffffff',roughness:.9,flatShading:true}),n);
+  const cones=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7).translate(0,.5,0),envMat({color:'#ffffff',roughness:.9,flatShading:true}),n*2);
+  const m=new THREE.Matrix4(), q=new THREE.Quaternion(), c=new THREE.Color(), r=mulberry32(site==='atom'?311:733); let nb=0, nc=0;
+  const greens=['#4f8a3a','#5f9a43','#6aa84f','#3f7a3a','#7fae4a'];
+  list.forEach(([x,z,s,type],i)=>{ const y=.15, th=(type?2.5:3.4)*s; q.setFromAxisAngle(UP,r()*6.28);
+    m.compose(V(x,y,z),q,V(s,th,s)); trunks.setMatrixAt(i,m); trunks.setColorAt(i,c.set('#5b4130'));
+    if(!type){ const rr=(2.4+r()*1.3)*s; m.compose(V(x,y+th+rr*.55,z),q,V(rr,rr*.88,rr)); blobs.setMatrixAt(nb,m); blobs.setColorAt(nb++,c.set(greens[Math.floor(r()*greens.length)]).multiplyScalar(.9+r()*.2));
+      SITE_TREES[site].push({x,z,perch:y+th+rr*.25,r:rr}); }
+    else { const rr=2.3*s; for(let k=0;k<2;k++){ m.compose(V(x,y+th*.7+k*rr*1.3,z),q,V(rr*(1-k*.3),rr*2.2,rr*(1-k*.3))); cones.setMatrixAt(nc,m); cones.setColorAt(nc++,c.set('#2f5d3a').multiplyScalar(.85+r()*.3)); } } });
+  blobs.count=nb; cones.count=nc;
+  for(const im of [trunks,blobs,cones]){ im.castShadow=true; im.receiveShadow=true; im.userData.siteTag=site; siteGroups[site].add(im); }
+}
+function siteKit(site){
+  const parts=[], seats=[], P=(g,c)=>parts.push(cg(g,c));
+  const K={
+    bench(x,z,rot,zone,seatsOn=true){ const T=g=>g.rotateY(rot).translate(x,0,z);
+      P(T(new THREE.BoxGeometry(2.0,.1,.55).translate(0,.45,0)),'#8a6a4a'); P(T(new THREE.BoxGeometry(2.0,.5,.08).translate(0,.75,-.26)),'#7d5f42');
+      for(const sx of [-.85,.85]) P(T(new THREE.BoxGeometry(.1,.45,.5).translate(sx,.22,0)),'#3a3d42');
+      if(seatsOn) for(const dx of [-.5,.5]){ const c=Math.cos(rot), s=Math.sin(rot); const sx=x+dx*c, sz=z-dx*s;
+        seats.push({x:sx,z:sz,y:.5,yaw:rot,zone,app:[sx+Math.sin(rot)*1.6,sz+Math.cos(rot)*1.6]}); } },
+    table(x,z,ti,umb='#e9e4da'){ P(new THREE.CylinderGeometry(.55,.55,.06,12).translate(x,.74,z),'#f0eee8'); P(new THREE.CylinderGeometry(.05,.05,.74,6).translate(x,.37,z),'#3a3d42');
+      P(new THREE.CylinderGeometry(.04,.04,2.3,6).translate(x,1.15,z),'#c9ccd2'); P(new THREE.ConeGeometry(1.6,.55,8).translate(x,2.45,z),umb);
+      for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){ const cx=x+dx*.95, cz=z+dz*.95;
+        P(new THREE.BoxGeometry(.42,.06,.42).translate(cx,.46,cz),'#5b6470'); P(new THREE.BoxGeometry(.06,.46,.06).translate(cx,.23,cz),'#3a3d42');
+        seats.push({x:cx,z:cz,y:.48,yaw:Math.atan2(-dx,-dz),zone:'court',table:site+ti,app:[x+dx*1.9,z+dz*1.9]}); } },
+    shelter(x,z,rot=0){ const T=g=>g.rotateY(rot).translate(x,0,z);
+      for(const [sx,sz] of [[-1.8,-1.1],[1.8,-1.1],[-1.8,1.1],[1.8,1.1]]) P(T(new THREE.BoxGeometry(.12,2.6,.12).translate(sx,1.3,sz)),'#2d3238');
+      P(T(new THREE.BoxGeometry(4.4,.14,3.0).translate(0,2.66,0)),'#3b4048'); P(T(new THREE.BoxGeometry(4.0,1.6,.05).translate(0,1.4,-1.12)),'#a9c7d8');
+      P(T(new THREE.CylinderGeometry(.18,.16,.9,8).translate(1.2,.45,-.6)),'#5b6470'); },
+    bin(x,z){ P(new THREE.BoxGeometry(.74,.92,.44).translate(x,.46+.35,z),'#262b33'); P(new THREE.BoxGeometry(.3,.16,.46).translate(x-.18,1.13,z),'#4cd98a'); P(new THREE.BoxGeometry(.3,.16,.46).translate(x+.18,1.13,z),'#4cc2ff');
+      P(new THREE.BoxGeometry(.78,.08,.48).translate(x,1.29,z),'#3b424d'); },
+    planter(x,z,w,d,h=.6){ P(new THREE.BoxGeometry(w,h,d).translate(x,h/2+.35,z),'#b9b2a6'); P(new THREE.BoxGeometry(w-.3,.12,d-.3).translate(x,h+.38,z),'#4c7f35'); },
+    box(x,y,z,w,h,d,c,rot=0){ P(new THREE.BoxGeometry(w,h,d).rotateY(rot).translate(x,y,z),c); },
+    pole(x,z,h,c='#c9ccd2'){ P(new THREE.CylinderGeometry(.08,.12,h,8).translate(x,h/2+.35,z),c); },
+    flush(opts={}){ if(!parts.length) return; const m=vcMesh(parts,opts.noSnow?{noSnow:true}:{},{roughness:.6,metalness:.15}); m.userData.siteTag=site; siteGroups[site].add(m); parts.length=0; },
+    seats,
+  };
+  return K;
+}
+function siteLamps(site,spots){
+  const n=spots.length; if(!n) return;
+  const post=new THREE.InstancedMesh(new THREE.CylinderGeometry(.1,.16,4.6,6).translate(0,2.3,0),envMat({color:'#2d3238',metalness:.6,roughness:.4},{keep:true}),n);
+  const head=new THREE.InstancedMesh(new THREE.SphereGeometry(.38,10,8),lampHeadMat,n);
+  const glow=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),lampGlowMat,n);
+  const m=new THREE.Matrix4(), q=new THREE.Quaternion();
+  spots.forEach(([x,z],i)=>{ const y=.35; m.compose(V(x,y,z),q,V(1,1,1)); post.setMatrixAt(i,m); m.compose(V(x,y+4.75,z),q,V(1,1,1)); head.setMatrixAt(i,m); m.compose(V(x,y+.45,z),q,V(14,1,14)); glow.setMatrixAt(i,m); });
+  post.castShadow=true; glow.renderOrder=3; for(const o of [post,head,glow]){ o.userData.siteTag=site; siteGroups[site].add(o); }
+}
+// Otopark: z boyunca uzanan, iki sıra park yeri (5 m) + ortada 6 m koridor; araçlar koridordan kavşak yoluna çıkar
+function siteLot(site,cx,z0,z1,exit,lot,K,stalls,dyn=.55){
+  const W=16, L=z1-z0, S=12, c=document.createElement('canvas'); c.width=W*S; c.height=Math.round(L*S); const g=c.getContext('2d');
+  g.fillStyle='#55585e'; g.fillRect(0,0,c.width,c.height); for(let i=0;i<1400;i++){ g.fillStyle=`rgba(255,255,255,${Math.random()*.05})`; g.fillRect(Math.random()*c.width,Math.random()*c.height,2,2); }
+  g.strokeStyle='#e8e4d8'; g.lineWidth=2; for(let z=0;z<=L+.01;z+=2.6){ const yy=z*S; g.beginPath(); g.moveTo(0,yy); g.lineTo(5*S,yy); g.moveTo(11*S,yy); g.lineTo(16*S,yy); g.stroke(); }
+  g.beginPath(); g.moveTo(5*S,0); g.lineTo(5*S,c.height); g.moveTo(11*S,0); g.lineTo(11*S,c.height); g.stroke();
+  g.fillStyle='#e8e4d8'; for(let y=S;y<c.height;y+=4*S) g.fillRect(8*S-2,y,4,1.6*S);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
+  const mt=envMat({map:t,roughness:.85},{wet:true}); mt.polygonOffset=true; mt.polygonOffsetFactor=-2; mt.polygonOffsetUnits=-3;
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(W,L).rotateX(-Math.PI/2),mt); pl.position.set(cx,.4,(z0+z1)/2); pl.receiveShadow=true; siteGroups[site].add(pl);
+  const r=mulberry32(Math.round(cx*13+z0*7)); const CC=['#d8dde3','#1f2328','#9aa3ad','#b3262e','#2b5aa8','#f2c200','#f5f5f2','#3f6f4a'];
+  for(let z=z0+1.3;z<z1-1.2;z+=2.6) for(const side of [-1,1]){ const x=cx+side*5.5, yaw=side<0?Math.PI/2:-Math.PI/2;
+    if(r()<dyn) stalls.push({x,z,yaw,ax:cx,az:z,lot,car:null,route:[[cx,z],...exit]});
+    else if(r()<.7){ const col_=CC[(r()*CC.length)|0]; K.box(x,.4+.42,z,4.2,.8,1.8,col_,0); K.box(x-side*.2,.4+1.05,z,2.2,.5,1.6,'#2c3440',0); } }
+  // bordür
+  K.box(cx-W/2-.15,.55,(z0+z1)/2,.3,.3,L,'#c4bfb4'); K.box(cx+W/2+.15,.55,(z0+z1)/2,.3,.3,L,'#c4bfb4');
+}
+function siteRoadMat(){ const m=envMat({color:'#d8ccb2',roughness:.95},{wet:true}); m.polygonOffset=true; m.polygonOffsetFactor=-2; m.polygonOffsetUnits=-3; return m; }
+function siteStoneTex(){ const c=document.createElement("canvas"); c.width=c.height=256; const g=c.getContext("2d"), r=mulberry32(57);
+  for(let y=0;y<8;y++) for(let x=0;x<4;x++){ const v=196+Math.floor(r()*26); g.fillStyle=`rgb(${v},${v-3},${v-9})`; g.fillRect(x*64+(y%2)*32,y*32,64,32); g.fillRect(x*64+(y%2)*32-256,y*32,64,32); }
+  for(let i=0;i<2600;i++){ const v=150+Math.floor(r()*90); g.fillStyle=`rgba(${v},${v},${v},.35)`; g.fillRect(r()*256,r()*256,1.5,1.5); }
+  g.strokeStyle="rgba(120,116,108,.55)"; g.lineWidth=1.5; for(let y=0;y<=8;y++){ g.beginPath(); g.moveTo(0,y*32); g.lineTo(256,y*32); g.stroke(); for(let x=0;x<=4;x++){ const xx=x*64+(y%2)*32; g.beginPath(); g.moveTo(xx%256,y*32); g.lineTo(xx%256,y*32+32); g.stroke(); } }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+function sitePaveMat(rep=.25,tint){ const tx=siteStoneTex(); tx.repeat.set(rep,rep); const m=envMat({map:tx,roughness:.85,color:tint||'#ffffff'},{wet:true}); m.polygonOffset=true; m.polygonOffsetFactor=-1; m.polygonOffsetUnits=-2; return m; }
+function siteFlagPoles(site,K,pts){ for(const [x,z] of pts){ K.pole(x,z,11,'#d5d8dc'); } K.flush(); for(const [x,z] of pts){ buildFlag(x+.1,11.1,z,.55,-.6); siteGroups[site].add(towersGroup.children[towersGroup.children.length-1]); } }
+function siteHelipad(site,H){ const pad=new THREE.Mesh(new THREE.BoxGeometry(H.s,.3,H.s),envMat({map:helipadTex(),roughness:.8},{noSnow:false})); pad.position.set(H.x,H.y-.15,H.z); pad.receiveShadow=true; pad.userData.siteTag=site; siteGroups[site].add(pad);
+  const hl=new THREE.MeshBasicMaterial({color:new THREE.Color(.4,2.2,.6),toneMapped:false});
+  for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ const l=new THREE.Mesh(new THREE.SphereGeometry(.22,6,4),hl); l.position.set(H.x+sx*H.s/2,H.y+.1,H.z+sz*H.s/2); siteGroups[site].add(l); } }
+
+/* ===================== ATOM ===================== */
+function buildAtom(){ SITE_BUILDING='atom';
+  const S='atom', grp=siteGroups.atom, cx=0, cz=-6;
+  const glassC={stone:col('#46505c'),glass:col('#9cc4e6'),spandrel:col('#5a7086'),mullion:col('#39414b'),reveal:col('#2c3138')};
+  const recC={stone:col('#3a3f47'),glass:col('#33465a'),spandrel:col('#33465a'),mullion:col('#3a3f47'),reveal:col('#2a2e33')};
+  const podG={stone:col('#d9cfb9'),glass:col('#5d7f9c'),spandrel:col('#3c4a58'),mullion:col('#34393f'),reveal:col('#b9ad96')};
+  const podS={stone:col('#e0d6c0'),glass:col('#4f6c86'),spandrel:col('#3c4a58'),mullion:col('#e0d6c0'),reveal:col('#bfb39b')};
+  const cur={type:'curtain',bay:1.55,pil:.45,mull:.12,mullOut:.14,spandrel:.5,recess:.22,pilOut:.22};
+  const curP={type:'curtain',bay:3.4,pil:1.2,mull:.22,mullOut:.15,spandrel:0,recess:.35,pilOut:.3};
+  const pun={type:'punched',bay:4.6,pil:1.4,recess:.3,pilOut:.3,winSide:.14,winY:[.3,.78]};
+  const box=no=>({no,h:3.5,hx:15.4,hz:18.9,st:cur,C:glassC,band:.3});
+  const rec=no=>({no,h:3.5,hx:13.3,hz:16.8,st:{...cur,spandrel:0,bay:2.2},C:recC});
+  const atom=siteTower(S,{ id:'AT', name:'ATOM', cx, cz,
+    levels:[ {no:0,label:'Zemin · Lobi, Güvenlik ve Dükkânlar',h:5.5,hx:36,hz:24,st:curP,C:podG},
+      {no:1,label:'1. Kat · Podyum',h:5.0,hx:36,hz:24,st:pun,C:podS}, rec(2), box(3),box(4),box(5), rec(6), box(7),box(8),box(9),
+      {no:10,h:3.5,hx:13.6,hz:17.1,st:cur,C:glassC},{no:11,label:'11. Kat · Teras Katı',h:3.5,hx:13.6,hz:17.1,st:cur,C:glassC} ],
+    roof:(gb,y)=>{ const C={stone:col('#d6d2ca')}; let t=roofKit(gb,[[0,0,13.6,17.1]],y,C,41,{units:4});
+      ringSlab(gb,octPlan(4.6,6.2,0,0,-2),y,3.4,col('#2c3138'),0); return Math.max(t,y+3.4); } });
+  // podyum çatı terası: geniş saçak plakası + cam korkuluk (görünüşteki +11.00 konsol plak)
+  const K=siteKit(S);
+  K.box(cx,10.62,cz,75,.24,51,'#e4dbc8');
+  for(const [x,z,w,d] of [[cx,cz-25.4,75,.06],[cx,cz+25.4,75,.06],[cx-37.4,cz,.06,51],[cx+37.4,cz,.06,51]]) K.box(x,11.3,z,w,1.1,d,'#a9c7d8');
+  // cephe ortasındaki balkon yarığı (kuzey ve güney) – her katta konsol balkon + korkuluk
+  for(const sgn of [-1,1]){ const fz=cz+sgn*19.05;
+    for(const [y0,y1] of [[14,24.5],[28,38.5]]){ K.box(cx,(y0+y1)/2,fz,6.6,y1-y0,.3,'#1d2228');
+      for(let k=0;k<3;k++){ const y=y0+k*3.5; K.box(cx,y+.12,fz+sgn*.6,6.9,.24,1.3,'#d9d6cf'); K.box(cx,y+.75,fz+sgn*1.22,6.9,1.0,.05,'#9fc0d4'); } } }
+  // doğu/batı cephelerde desenli cam kanatlar (fotoğraf)
+  for(const sgn of [-1,1]) for(const dz of [-12,-6,6,12]) for(const [y0,y1] of [[14,24.5],[28,38.5]]) K.box(cx+sgn*15.65,(y0+y1)/2,cz+dz,.12,y1-y0,1.0,'#c3d6e2');
+  for(const sgnz of [-1,1]) for(const dx of [-11,-7,7,11]) for(const [y0,y1] of [[14,24.5],[28,38.5]]) K.box(cx+dx,(y0+y1)/2,cz+sgnz*19.15,1.0,y1-y0,.12,'#c3d6e2');
+  // bakır giriş portalı (güney, ana giriş) + kuzey giriş saçağı
+  { const z=cz+24+1.6; K.box(cx-4.1,2.9,z,.7,5.8,3.4,'#8f4f2c'); K.box(cx+4.1,2.9,z,.7,5.8,3.4,'#8f4f2c'); K.box(cx,6.05,z,8.9,.7,3.4,'#8f4f2c'); }
+  K.box(cx,4.4,cz-24-1.8,10,.3,3.6,'#3b4048');
+  // ön meydan, kaldırımlar, yaya bağlantıları
+  const pave=sitePaveMat(.25), road=siteRoadMat(), asph=road0Mat();
+  siteFlat(S,rectPts(-46,-38,46,24),pave,.38);
+  siteFlat(S,rectPts(-46,24,46,47),pave,.38);
+  sitePath(S,[[0,46.5],[0,104.9]],4.5,pave);                                // ön meydandan halka yola düz inen yürüyüş yolu
+  siteFlat(S,rectPts(46,-8.2,76,-3.8),pave,.385); siteFlat(S,rectPts(-81,-8.2,-46,-3.8),pave,.385);   // otoparklara yaya bağlantısı
+  // otoparklar (doğu: doğu kavşağı, batı: batı kavşağı) + kavşak yolları
+  const stalls=[];
+  siteLot(S,84,-36,58,[[84,62],[84.2,67.8],[84.2,78.6]],1,K,stalls);
+  siteLot(S,-89,-36,58,[[-89,62],[-89,66.5],[-89.2,78.6]],3,K,stalls);
+  siteFlat(S,rectPts(80.75,57.8,87.25,71.2),road,.37); siteFlat(S,rectPts(-92.25,57.8,-85.75,71.2),road,.37);
+  // kafe terası (masalar, şemsiyeler) – ön meydanın doğusu
+  let ti=0; for(const [x,z] of [[27,29],[33,29],[39,29],[27,36],[33,36],[39,36]]) K.table(x,z,ti++,ti%2?'#e9e4da':'#d9a441');
+  // banklar: ön meydan (güney kenar, binaya bakar) + batı ve doğu bahçeleri
+  for(const x of [-38,-30,-22,-14,14,22]) K.bench(x,44.5,Math.PI,'front');
+  for(const [x,z,r] of [[-56,30,Math.PI/2],[-56,38,Math.PI/2],[-56,22,Math.PI/2],[-30,64,Math.PI],[-20,64,Math.PI],[30,64,Math.PI],[50,22,-Math.PI/2],[50,30,-Math.PI/2]]) K.bench(x,z,r,'west');
+  for(const x of [-30,-15,15,30]) K.planter(x,40.5,5,1.6);
+  for(const [x,z] of [[-42,-34],[42,-34],[-42,20],[42,20]]) K.planter(x,z,2.4,2.4,.8);
+  // sigara içme sundurmaları
+  K.shelter(55,22,0); K.shelter(-52,-57,0); K.shelter(46,-56,0);
+  const bins=[[-8,45.5],[8,45.5],[44,-2],[-44,-2],[4,-38.5],[57,25.5],[-56,-44],[24,40],[-40,60],[36,58]];
+  for(const [x,z] of bins) K.bin(x,z);
+  K.flush();
+  siteFlagPoles(S,K,[[-46,41],[-49,41],[-52,41]]);
+  // tabela (çatı) – kurum logosu yerine yalnızca yerleşke adı
+  siteHelipad(S,{x:26,z:cz,y:10.9,s:13});
+  // ağaçlar ve lambalar
+  const T=[];
+  for(let z=-30;z<=54;z+=10){ T.push([71,z,.8,0],[97.5,z+5,.75,z%20?0:1],[-73,z,.8,0],[-102.5,z+5,.75,z%20?0:1]); }
+  for(let x=-40;x<=40;x+=10) if(Math.abs(x)>4) T.push([x,50.5,.75,0]);
+  for(let x=-60;x<=60;x+=12) T.push([x+3,-48,.85,(x/12)%2?1:0],[x-2,-66,.95,0]);
+  for(const [x,z] of [[-62,62],[-46,70],[-28,80],[34,76],[52,68],[62,50],[-64,48],[60,-26],[-60,-26],[48,84],[-12,86],[30,90],[-50,86],[0,-80],[-30,-82],[30,-80]]) T.push([x,z,.9+((x*7+z)%3)*.1,0]);
+  siteTrees(S,T);
+  siteLamps(S,[[-46,25],[46,25],[-46,-36],[46,-36],[0,52],[3.4,72],[3.4,94],[60,-6],[-63,-6],[72,58],[-75,58],[-20,47],[20,47]]);
+  SITE_DATA.atom={
+    name:'ATOM',
+    ENT:{ MAIN:{door:[0,18.6],front:[0,27]}, K1:{door:[0,-30.6],front:[0,-40]}, K2:{door:[36.6,-6],front:[45,-6]}, K3:{door:[-36.6,-6],front:[-45,-6]} },
+    routes:{ south:[ [[0,30],[0,46],[0,96],[0,103.5]], [[0,30],[26,46]], [[0,30],[-26,46]], [[45,-6],[78,-6],[80,30]], [[-45,-6],[-82,-6],[-83,30]],
+        [[0,40],[-30,60],[-50,72]], [[0,40],[34,60],[52,64]], [[-45,-6],[-56,26]], [[45,-6],[50,26]] ],
+      north:[ [[0,-40],[0,-56],[-30,-70]], [[0,-40],[30,-62]], [[45,-30],[62,-46]], [[-45,-30],[-62,-46]], [[0,-40],[-46,-40],[-46,-58]] ] },
+    seats:K.seats,
+    smoke:[{x:55,z:22,ent:'K2',via:[]},{x:-52,z:-57,ent:'K3',via:[[-45,-30]]},{x:46,z:-56,ent:'K1',via:[]}],
+    chat:[{c:[-20,52],ent:'MAIN'},{c:[22,52],ent:'MAIN'},{c:[52,-22],ent:'K2'},{c:[-52,-22],ent:'K3'},{c:[0,-50],ent:'K1'},{c:[34,70],ent:'MAIN',via:[[0,46]]},{c:[-40,74],ent:'MAIN',via:[[0,46]]}],
+    nav:[[-37.2,-31,37.2,19],[53,20.5,57,23.5],[-54,-58.5,-50,-55.5],[44,-57.5,48,-54.5],[24.5,26.5,41.5,38.5]],
+    bins:bins.map(([x,z])=>[x,z,.35]),
+    areas:{ south:[-40,40,48,58], lawnS:[-60,60,60,88], east:[48,68,-40,46], north:[-40,40,-75,-44], west:[-70,-50,-40,46], cafe:[-40,40,-60,-44] },
+    stalls, trees:SITE_TREES.atom, helipad:{x:26,z:cz,s:13,y:10.9},
+    policeVia:[[30,46],[80,58]], diner:{door:[0,18.6],front:[14,27]},
+    general:{pos:V(250,150,300),target:V(0,18,0)}, bird:{pos:V(20,420,130),target:V(0,0,6)},
+    views:['AT'], camBoxes:[{x0:-40,z0:-34,x1:40,z1:22,y0:-5,y1:14},{x0:-19,z0:-29,x1:19,z1:17,y0:-5,y1:52}],
+  };
+}
+
+/* ===================== TUTOM ===================== */
+function buildTutom(){ SITE_BUILDING='tutom';
+  const S='tutom', grp=siteGroups.tutom, ROT=.267;
+  const curt=(bay,sp,extra={})=>({type:'curtain',bay,pil:.6,mull:.14,mullOut:.14,spandrel:sp,recess:.25,pilOut:.25,...extra});
+  const C_A={stone:col('#3d4148'),glass:col('#5f7f99'),spandrel:col('#2f353d'),mullion:col('#2a2e34'),reveal:col('#2a2e33'),band:col('#c9c4bb')};
+  const C_B={stone:col('#d9d6d0'),glass:col('#6d93ad'),spandrel:col('#b9bcc0'),mullion:col('#cfd2d6'),reveal:col('#b5b1aa'),band:col('#ece9e3')};
+  const C_C={stone:col('#e3e0da'),glass:col('#5f9097'),spandrel:col('#3d5a60'),mullion:col('#d6d8da'),reveal:col('#c2beb6'),band:col('#efece6')};
+  const C_D={stone:col('#d8d3ca'),glass:col('#4f6f88'),spandrel:col('#4f6f88'),mullion:col('#3b4048'),reveal:col('#b7b1a6')};
+  const C_E={stone:col('#e6e3dd'),glass:col('#4f7894'),spandrel:col('#35506a'),mullion:col('#d9dbde'),reveal:col('#c4c0b9'),band:col('#f0ede8')};
+  const C_Z={stone:col('#e2ddd3'),glass:col('#3c5672'),spandrel:col('#3c5672'),mullion:col('#cfc9bd'),reveal:col('#b9b2a5')};
+  const zem={type:'curtain',bay:3.0,pil:1.0,mull:.2,mullOut:.15,spandrel:0,recess:.35,pilOut:.3};
+  const mk=(n,h0,h,st,C,wings,lab,hx,hz,bandTop=true)=>{ const L=[{no:0,label:lab||'Zemin · Giriş',h:h0,st:zem,C:C_Z,wings,hx,hz}];
+    for(let i=1;i<n;i++) L.push({no:i,h,st,C,wings,hx,hz,band:(bandTop&&i===n-1)?.9:0}); return L; };
+  const roofOf=(wings,seed,heli)=>(gb,y)=>roofKit(gb,wings,y,{stone:col('#e8e5df')},seed,heli?{units:5}:{});
+  // A blok (kuzey uzun blok; doğu ucu anaokulu)
+  siteTower(S,{id:'TA',name:'TUTOM A Blok',cx:-37.8,cz:-44.3,levels:mk(7,5,4,curt(1.8,.7),C_A,null,'Zemin · Giriş ve Anaokulu',57.4,15.3),roof:(gb,y)=>roofKit(gb,[[0,0,57.4,15.3]],y,{stone:col('#e8e5df')},11,{units:8,avoid:[-42.2,0,10.5]})});
+  // B blok (batı, spor sahalarının yanı)
+  siteTower(S,{id:'TB',name:'TUTOM B Blok',cx:-72.8,cz:-5.7,levels:mk(5,5,4,curt(1.6,.4),C_B,null,null,21,17.6),roof:roofOf([[0,0,21,17.6]],12)});
+  // C blok (çapraz cam blok)
+  siteTower(S,{id:'TC',name:'TUTOM C Blok',cx:-24.5,cz:21.7,rot:ROT,levels:mk(6,5,4,curt(1.7,.55),C_C,null,null,43.75,8.75),roof:roofOf([[0,0,43.75,8.75]],13)});
+  // D blok (güney cephesi turuncu/sarı kareli bar)
+  { const L=[{no:0,label:'Zemin · Ana Giriş',h:5,st:zem,C:C_Z,hx:32.2,hz:6.3}]; for(let i=1;i<8;i++) L.push({no:i,h:3.8,kind:'checker',C:C_D,hx:32.2,hz:6.3});
+    siteTower(S,{id:'TD',name:'TUTOM D Blok',cx:-15.4,cz:51.8,levels:L,roof:roofOf([[0,0,32.2,6.3]],14)}); }
+  // doğu kütleleri
+  siteTower(S,{id:'TE1',name:'TUTOM E1 Blok',cx:64.4,cz:-37.5,levels:mk(5,5,4,curt(1.7,.6),C_E,null,null,30.1,9.4),roof:roofOf([[0,0,30.1,9.4]],15)});
+  siteTower(S,{id:'TE2',name:'TUTOM E2 Blok',cx:64.4,cz:-8,rot:ROT,levels:mk(5,5,4,curt(1.7,.6),C_E,null,null,28,7.5),roof:roofOf([[0,0,28,7.5]],16)});
+  { const W=[[-15.5,0,7,16],[7,9,15.5,7]];   // L: batı kanadı (tam boy) + güney kanadı; kuzeydoğu köşe açık (araç bırakma döngüsü)
+    siteTower(S,{id:'TE3',name:'TUTOM E3 Blok',cx:57.5,cz:29,levels:mk(5,5,4,curt(1.7,.6),C_E,W,null,22.5,16),roof:roofOf(W,17)}); }
+  const K=siteKit(S);
+  // D bloğun batı ucunda cam atriyum kutusu (fotoğraf)
+  K.box(-51.2,9,48.5,6.8,18,11,'#9ec3d6'); for(let y=3;y<18;y+=3) K.box(-51.2,y,48.5,6.9,.12,11.1,'#d9dcdf'); K.box(-51.2,18.1,48.5,7.2,.3,11.4,'#e2ddd3');
+  // zemin: meydan, yaya sokağı, kaldırımlar
+  const pave=sitePaveMat(.25), road=siteRoadMat();
+  siteFlat(S,rectPts(-58,58,26,72),pave,.38);                          // güney meydanı
+  sitePath(S,[[1.25,71.5],[19.6,103.9]],4.4,pave);                       // güney meydanından halka yola inen yürüyüş yolu
+  siteFlat(S,rectPts(22,-64,33,72),pave,.382);                          // kuzey–güney yaya sokağı (vaziyet planındaki ara sokak)
+  siteFlat(S,rectPts(-98,-64.2,33,-60),pave,.381); siteFlat(S,rectPts(-98,-60,-95.8,15),pave,.3808);   // A blok kuzey ve batı kaldırımı (dikdörtgen)                       // A blok kuzey kaldırımı
+  siteFlat(S,rectPts(-50,-29,22,-23.4),pave,.381);                      // A–B–C arası
+  siteFlat(S,rectPts(-96,-29,-50,-23.4),pave,.3815);
+  siteFlat(S,rectPts(-51.8,-23.4,-43,14),pave,.3812);
+  siteFlat(S,rectPts(33,-27.3,96,-22.5),pave,.3813);
+  siteFlat(S,rectPts(33,45,82,52),pave,.3811);
+  siteFlat(S,rotPts(rectPts(-46,-12.5,46,-8.75),-24.5,21.7,ROT),pave,.3814); // C blok kuzey kaldırımı
+  // C–D arası avlu: kafe terası ve bahçe
+  siteFlat(S,[[-47.6,45.4],[16.8,45.4],[16.8,22],[-47,37]],sitePaveMat(.3,'#efe6d6'),.384);
+  // ORTA AVLU (Google Haritalar görüntüsü): A, B ve C blokları arasında C’ye paralel çapraz yeşil şeritler, aralarında yürüyüş yolları
+  const GP=[[-43,-23.4],[22,-23.4],[22,-2.3],[16.7,-2.3],[-43,13.7]];
+  siteFlat(S,GP,sitePaveMat(.25,'#f3efe8'),.3802);
+  const inPoly=(x,z,P)=>{ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [xi,zi]=P[i],[xj,zj]=P[j]; if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi)) c=!c; } return c; };
+  const gU=[Math.cos(ROT),-Math.sin(ROT)], gV=[Math.sin(ROT),Math.cos(ROT)], K0=[16.7,-2.3], gardenNav=[], gardenTrees=[], gardenBeds=[];
+  const G=(sa,d)=>[+(K0[0]-gU[0]*sa-gV[0]*d).toFixed(2),+(K0[1]-gU[1]*sa-gV[1]*d).toFixed(2)];   // avlu koordinatı: sa = C’ye paralel mesafe, d = C kaldırımından kuzeye uzaklık
+  const BL=14, BW=5, BS=9, BT=18;   // şerit boyu, eni, sıra aralığı (aralarda 4 m yürüyüş koridoru), sıra içi adım (uçlarda 4 m geçit)
+  for(let row=0;row<6;row++){ const d=2.6+BW/2+row*BS;
+    for(let sa=BL/2+1+(row%2)*BT/2;sa<115;sa+=BT){ const [cx_,cz_]=G(sa,d);
+      const corners=[[-BL/2-.4,-BW/2-.4],[BL/2+.4,-BW/2-.4],[BL/2+.4,BW/2+.4],[-BL/2-.4,BW/2+.4]].map(([a,b])=>[cx_+gU[0]*a+gV[0]*b,cz_+gU[1]*a+gV[1]*b]);
+      if(!corners.every(([x,z])=>inPoly(x,z,GP))) continue;
+      if([[-28.6,6.4,7.5],[-26.9,12.6,6],[-20,-21,5],[14,-19.8,7],[19.8,-19.8,4]].some(([x,z,r])=>Math.hypot(cx_-x,cz_-z)<r)) continue;
+      gardenBeds.push([cx_,cz_]); } }
+  gardenBeds.forEach(([x,z],i)=>{ K.box(x,.35+.22,z,BL,.45,BW,'#d3cdc2',ROT); K.box(x,.35+.48,z,BL-.5,.08,BW-.5,i%2?'#5f9442':'#6aa84f',ROT);
+    for(const k of [-1,0,1]){ const px=x+gU[0]*k*BL/3, pz=z+gU[1]*k*BL/3, ex=BL/6*Math.abs(gU[0])+BW/2*Math.abs(gV[0]), ez=BL/6*Math.abs(gU[1])+BW/2*Math.abs(gV[1]); gardenNav.push([px-ex,pz-ez,px+ex,pz+ez]); }
+    gardenTrees.push([x-gU[0]*4.2,z-gU[1]*4.2,.55,0],[x+gU[0]*4.2,z+gU[1]*4.2,.5,i%2]);
+    if(i%2===0){ const bx=x+gV[0]*(BW/2+.7), bz=z+gV[1]*(BW/2+.7); K.bench(bx,bz,Math.atan2(gV[0],gV[1]),'west'); } });
+  // E3 kuzeydoğu girintisi: araç bırakma döngüsü + yeşil ada + plaza
+  siteFlat(S,rectPts(49.6,13,80.6,30.4),pave,.3816);
+  { const sh=new THREE.Shape(); sh.absellipse(65,-21.5,12,7.2,0,Math.PI*2,false); const hole=new THREE.Path(); hole.absellipse(65,-21.5,6.4,2.6,0,Math.PI*2,true); sh.holes.push(hole);
+    const m=new THREE.Mesh(new THREE.ShapeGeometry(sh,48).rotateX(-Math.PI/2),road0Mat()); m.position.y=.39; m.receiveShadow=true; grp.add(m);
+    const g2=new THREE.Shape(); g2.absellipse(65,-21.5,6.4,2.6,0,Math.PI*2,false); const gm=new THREE.Mesh(new THREE.ShapeGeometry(g2,40).rotateX(-Math.PI/2),envMat({color:'#5f9442',roughness:.95})); gm.position.y=.55; grp.add(gm);
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.22,40,1,true).scale(6.5,1,2.7),envMat({color:'#cfc9bd',roughness:.8})); rim.position.set(65,.48,21.5); grp.add(rim); }
+  siteFlat(S,rectPts(76.5,18.6,86.8,24.4),road0Mat(),.388);
+  gardenTrees.push([61,21.5,.5,0],[69,21.5,.5,0],[52,16,.7,0],[52,27,.7,0]);
+  // spor sahaları (batı şeridi): iki toprak tenis kortu + basketbol sahası
+  const court=(x0,z0,x1,z1,c,lines)=>{ const cv=document.createElement('canvas'); cv.width=128; cv.height=256; const g=cv.getContext('2d'); g.fillStyle=c; g.fillRect(0,0,128,256);
+    g.strokeStyle='#f3f0ea'; g.lineWidth=3; g.strokeRect(10,10,108,236); g.beginPath(); g.moveTo(10,128); g.lineTo(118,128); g.stroke();
+    if(lines==='t'){ g.strokeRect(26,10,76,236); g.beginPath(); g.moveTo(26,70); g.lineTo(102,70); g.moveTo(26,186); g.lineTo(102,186); g.moveTo(64,70); g.lineTo(64,186); g.stroke(); }
+    else if(lines==='v'){ g.fillStyle='#2f6fb3'; g.fillRect(0,0,128,10); g.fillRect(0,246,128,10); g.fillRect(0,0,10,256); g.fillRect(118,0,10,256); g.strokeRect(10,10,108,236); g.beginPath(); g.moveTo(10,88); g.lineTo(118,88); g.moveTo(10,168); g.lineTo(118,168); g.stroke(); }
+    else { g.beginPath(); g.arc(64,128,18,0,7); g.stroke(); g.beginPath(); g.arc(64,10,34,0,Math.PI); g.stroke(); g.beginPath(); g.arc(64,246,34,Math.PI,0); g.stroke(); }
+    const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; const m=envMat({map:t,roughness:.9},{wet:true}); m.polygonOffset=true; m.polygonOffsetFactor=-2; m.polygonOffsetUnits=-3;
+    const pl=new THREE.Mesh(siteGrid(x0,z0,x1,z1,null,.4,(x,z)=>[(x-x0)/(x1-x0),1-(z-z0)/(z1-z0)]),m); pl.receiveShadow=true; grp.add(pl);
+    const gy=(x,z)=>Math.max(.4,siteGroundH(x,z)+.07);
+    for(const [x,z,w,d] of [[x0,(z0+z1)/2,.08,z1-z0],[x1,(z0+z1)/2,.08,z1-z0],[(x0+x1)/2,z0,x1-x0,.08],[(x0+x1)/2,z1,x1-x0,.08]]) K.box(x,gy(x,z)+1.5,z,w,3,d,'#2f3a34');
+    for(const [x,z] of [[x0,z0],[x1,z0],[x0,z1],[x1,z1]]) K.box(x,gy(x,z)+1.55,z,.14,3.1,.14,'#22272b'); };
+  court(-110,-46,-98,-25,'#b5532f','t'); court(-110,-22,-98,-1,'#b5532f','t'); court(-110,2,-98,14,'#c8553a','v');
+  K.box(-104,1.55,8,10.4,.9,.04,'#f4f2ec'); K.box(-104,2.05,8,10.4,.08,.06,'#ffffff'); for(const x of [-109.3,-98.7]) K.box(x,1.35,8,.12,2.5,.12,'#3a3d42');
+  K.box(-104,1.0,-35.5,11.8,.9,.05,'#f0f0ec'); K.box(-104,1.0,-11.5,11.8,.9,.05,'#f0f0ec');
+  // otoparklar + kavşak yolları
+  const stalls=[];
+  siteLot(S,95,2,57,[[95,60],[88,64.5],[84.2,67.8],[84.2,78.6]],1,K,stalls);
+  siteLot(S,-89,22,58,[[-89,62],[-89,66.5],[-89.2,78.6]],3,K,stalls);
+  siteFlat(S,[[87,56.8],[103,56.8],[103,58.2],[87.25,71.2],[80.75,71.2],[80.75,63]],road,.37);
+  siteFlat(S,rectPts(-92.25,57.8,-85.75,71.2),road,.37);
+  // kafe masaları (avlu), banklar, saksılar, sundurmalar, çöp kutuları
+  let ti=0; for(const [x,z] of [[-2,34],[4,34],[10,32],[-2,40.5],[4,40.5],[10,39]]) K.table(x,z,ti++,ti%2?'#e9e4da':'#d9a441');
+  for(const x of [-52,-44,-36,8,16]) K.bench(x,70.4,Math.PI,'front');
+  for(const [x,z,r] of [[-38,41,0],[-30,41,0],[-22,41,0],[-14,38,0],[30,-40,-Math.PI/2],[30,-32,-Math.PI/2],[30,8,-Math.PI/2],[30,16,-Math.PI/2],[24,30,Math.PI/2],[-40,-64,0],[-20,-64,0],[0,-64,0]]) K.bench(x,z,r,'west');
+  for(const x of [-48,-28,-8,12]) K.planter(x,66,6,1.6);
+  for(const z of [-50,-20,10,40]) K.planter(27.5,z,2,4,.8);
+  K.shelter(14,-19.8,0); K.shelter(40,58,0); K.shelter(-44,-17,0);
+  const bins=[[-30,70.8],[0,70.8],[22,40],[33,0],[33,-40],[-6,44],[-46,-25],[-10,-62],[60,-25],[60,48],[-60,60]];
+  for(const [x,z] of bins) K.bin(x,z);
+  K.flush();
+  siteFlagPoles(S,K,[[-56,68],[-56,64.5],[-56,61]]);
+  siteHelipad(S,{x:-80,z:-44.3,y:30.15,s:15});
+  const T=[];
+  for(let x=-70;x<=26;x+=12) T.push([x,-72,.9,(Math.round(x/12)%3===0)?1:0]);
+  for(let z=-50;z<=60;z+=11) T.push([23.6,z,.7,0],[31.4,z+5,.7,0]);
+  for(let x=-50;x<=20;x+=10) T.push([x,76,.85,0]);
+  for(const [x,z] of [[-30,36],[-40,40],[-20,33],[14,26],[-8,29],[-80,70],[-60,80],[-40,88],[-20,90],[30,84],[48,74],[60,62],[-100,30],[-104,46],[105,-30],[100,-46],[80,-55],[45,-58],[-112,22],[100,-18]]) T.push([x,z,.85+((Math.abs(x)+Math.abs(z))%4)*.08,0]);
+  for(let z=4;z<=54;z+=10) T.push([107,z,.7,1]); for(let z=24;z<=56;z+=8) T.push([-100.5,z,.7,0],[-77.5,z,.7,0]);
+  T.push(...gardenTrees); siteTrees(S,T);
+  siteLamps(S,[G(15,9.6),G(45,9.6),G(28,18.6),G(60,18.6),[52,14],[78,28],[-50,58],[-20,58],[10,58],[22,-50],[22,-20],[22,10],[22,40],[33,-30],[33,30],[-96,-26],[-46,-22],[84,52],[-80,58],[-95,18],[60,-24]]);
+  const nav=[[-95.8,-60,20.2,-28.4],[-94.4,-24,-51.2,12.5],[-48.2,44.9,17.4,58.7],[-55,42.6,-47.4,54.4],[33.7,-47.5,95.1,-27.5],
+    [34.4,12.4,49.6,45.6],[48.4,30.4,80.6,45.6],[-110.4,-46.4,-97.6,-0.6],[-110.4,1.6,-97.6,14.4],
+    [12,-21.3,16,-18.3],[38,56.5,42,59.5],[-46,-18.5,-42,-15.5],[-3.5,30.5,12.5,42.5]];
+  nav.push(...gardenNav, [53,13.5,77,29.5]); navRotRect(nav,-24.5,21.7,43.75,8.75,ROT,5); navRotRect(nav,64.4,-8,28,7.5,ROT,4);
+  SITE_DATA.tutom={
+    name:'TUTOM',
+    ENT:{ MAIN:{door:[-15,58.7],front:[-15,65]}, K1:{door:[-20,-28.4],front:[-20,-21]}, K2:{door:[-26.9,12.6],front:[-28.6,6.4]}, K3:{door:[-51.2,-5],front:[-45,-5]} },
+    routes:{ south:[ [[-15,68],[0,74],[18.5,94],[19.2,102]], [[-15,66],[-60,66],[-80,58]], [[-15,66],[27,62],[27,49],[84,49]], [[-15,66],[24,66],[28,30]],
+        [[-28.6,6],[-5,-8],[27,-8]], [[-45,-5],[-48,18],[-70,20]], [[-28.6,6.4],G(55,9.6),G(25,9.6),G(8,9.6)], [[-45,-5],G(62,18.6),G(30,18.6),G(12,18.6)], [[-28.6,6.4],G(46,13),G(37,9.6),G(10,4)], [[27,30],[27,14],[50,11],[54,24]], [[-15,66],[-40,66],[-52,40]], [[-28.6,6],[27,-2],[27,-30]] ],
+      north:[ [[-20,-21],[27,-25],[27,-55]], [[-20,-21],[-48,-21],[-96,-20]], [[-20,-21],G(30,18.6),G(55,18.6),G(60,9.6)], [[-20,-21],G(20,18.6),G(19,9.6),G(40,9.6)], [[-20,-25],[-97,-27],[-97,-62],[-60,-62]], [[-20,-21],[27,-25],[64,-25]], [[-20,-21],[24,-26],[26,-64],[-40,-65]], [[-45,-5],[-48,-26],[-96,-28]] ] },
+    seats:K.seats,
+    smoke:[{x:14,z:-19.8,ent:'K1',via:[]},{x:40,z:58,ent:'MAIN',via:[[24,66]]},{x:-44,z:-17,ent:'K3',via:[]}],
+    chat:[{c:[-32,68],ent:'MAIN'},{c:[6,68],ent:'MAIN'},{c:[-20,42],ent:'K2',via:[[-48,24]]},{c:[27,0],ent:'K2'},{c:[-35,-20],ent:'K1'},{c:G(36,9.6),ent:'K2'},{c:G(22,18.6),ent:'K1'},{c:G(50,18.6),ent:'K3'},{c:[56,22],ent:'K2',via:[[27,10]]},{c:[60,50],ent:'MAIN',via:[[24,66]]},{c:[27,-45],ent:'K1'}],
+    nav, bins:bins.map(([x,z])=>[x,z,.35]),
+    areas:{ south:[-48,14,62,70], lawnS:[-60,60,76,92], east:[23,32,-55,55], north:[-90,15,-72,-64], west:[-80,-72,26,44], cafe:[-44,8,38,44] },
+    stalls, trees:SITE_TREES.tutom, helipad:{x:-80,z:-44.3,s:15,y:30.15},
+    policeVia:[[24,66],[80,62]], diner:{door:[-5,44.9],front:[-5,43]},
+    general:{pos:V(270,170,320),target:V(0,14,0)}, bird:{pos:V(20,460,140),target:V(0,0,6)},
+    views:['TA','TB','TC','TD','TE1','TE2','TE3'],
+    camBoxes:[ ...nav.slice(0,7).map(r=>({x0:r[0]-3,z0:r[1]-3,x1:r[2]+3,z1:r[3]+3,y0:-5,y1:36})), {x0:-72,z0:-2,x1:23,z1:43,y0:-5,y1:31},{x0:32,z0:-22,x1:97,z1:6,y0:-5,y1:24} ],
+  };
+}
+buildAtom(); buildTutom(); SITE_BUILDING=null;
+
+
 /* ===================== Gökyüzü, yıldızlar, ay ===================== */
 const skyU = { uFlash:{value:0}, uTop:{value:col('#3274d2')}, uHorizon:{value:col('#bcd7f0')}, uBottom:{value:col('#a8bdd4')}, uSunDir:{value:V(0,1,0)}, uSunColor:{value:col('#ffffff')}, uSunAmt:{value:1}, uMoonDir:{value:V(0,1,0)}, uNight:G.uNight, uClay:G.uClay, uCyber:G.uCyber, uSteam:G.uSteam };
 const skyMat = new THREE.ShaderMaterial({ uniforms:skyU, side:THREE.BackSide, depthWrite:false, fog:false,
@@ -3103,8 +3530,8 @@ let overlayMat=null, overlays=[];
 function ensureOverlays(){
   if(overlays.length) return;
   overlayMat=new THREE.MeshBasicMaterial({color:0x111111,wireframe:true,transparent:true,opacity:.2,depthWrite:false});
-  for(const f of floors){ const o=new THREE.Mesh(f.mesh.geometry,overlayMat); f.mesh.add(o); overlays.push(o); }
-  for(const b of raycastBlockers){ const o=new THREE.Mesh(b.geometry,overlayMat); b.add(o); overlays.push(o); }
+  for(const f of floors){ const o=new THREE.Mesh(f.mesh.geometry,overlayMat); o.layers.mask=f.mesh.layers.mask; f.mesh.add(o); overlays.push(o); }
+  for(const b of raycastBlockers){ const o=new THREE.Mesh(b.geometry,overlayMat); o.layers.mask=b.layers.mask; b.add(o); overlays.push(o); }
   const t=new THREE.Mesh(terrainMesh.geometry,overlayMat); t.position.y=.05; islandGroup.add(t); overlays.push(t);
 }
 function requestStyleFade(){ pendingStyle=true; }
@@ -3177,8 +3604,9 @@ controls.addEventListener('end',()=>{ lastInteract=performance.now(); saveCamera
 renderer.domElement.addEventListener('pointerdown',e=>{ if(e.button===2&&followAgent) stopTeamFollow(); });
 const PMIN=V(...CONFIG.camera.panMin), PMAX=V(...CONFIG.camera.panMax);
 function viewDef(id){
-  if(id==='general') return {pos:V(360,215,430),target:V(0,55,0)};
-  if(id==='bird') return {pos:V(25,660,175),target:V(0,0,8)};
+  const SD=SITE_DATA[CUR_SITE];
+  if(id==='general') return SD?{pos:SD.general.pos.clone(),target:SD.general.target.clone()}:{pos:V(360,215,430),target:V(0,55,0)};
+  if(id==='bird') return SD?{pos:SD.bird.pos.clone(),target:SD.bird.target.clone()}:{pos:V(25,660,175),target:V(0,0,8)};
   const info=towerInfo[id]; const t=V(info.x,info.top*.46,info.z); const dir=V(.6,.3,.74).normalize();
   return {pos:t.clone().addScaledVector(dir,info.top*1.6+85),target:t};
 }
@@ -3239,6 +3667,7 @@ function focusFloor(f,dur=1.4){
 }
 function selectFloor(key,opts={}){
   const f=floorByKey.get(key); if(!f) return;
+  { const fs=f.isSpace?'kule':(f.tw.site||'kule'); if(fs!==CUR_SITE&&typeof applySite==='function') applySite(fs,{noFly:true}); }
   stopTeamFollow();
   const prev=selected; selected=f; updateOutline(); setActiveView(null);
   if(opts.fly!==false) focusFloor(f,prev&&prev.tw===f.tw?.9:1.5);
@@ -3279,10 +3708,10 @@ function updateIndicators(){
     if(!show){ if(f.indicator){ f.mesh.remove(f.indicator); f.indicator=null; } continue; }
     const meta=DB.floors[f.key]||{};
     const hex= st.overdue? '#ff4d5e' : st.open? (meta.color||CONFIG.palettes.floorTags[0]) : st.total? '#4cd98a' : '#ffd84d';
-    if(!f.indicator){ const g=new THREE.Group(); const off=f.half-f.ch-3.6;
-      const a=new THREE.Mesh(indGeo,indMat(hex)); a.position.set(off,f.h*.5,f.half+.22);
-      const b=new THREE.Mesh(indGeo,indMat(hex)); b.position.set(f.half+.22,f.h*.5,-off); b.rotation.y=Math.PI/2;
-      g.add(a,b); f.mesh.add(g); f.indicator=g; }
+    if(!f.indicator){ const g=new THREE.Group(); const hx=f.hx??f.half, hz=f.hz??f.half, offX=hx-f.ch-3.6, offZ=hz-f.ch-3.6;
+      const a=new THREE.Mesh(indGeo,indMat(hex)); a.position.set(offX,f.h*.5,hz+.22);
+      const b=new THREE.Mesh(indGeo,indMat(hex)); b.position.set(hx+.22,f.h*.5,-offZ); b.rotation.y=Math.PI/2;
+      g.add(a,b); f.mesh.add(g); f.indicator=g; g.traverse(o=>o.layers.mask=f.mesh.layers.mask); }
     f.indicator.children.forEach(m=>m.material=indMat(hex));
   }
 }
@@ -3328,6 +3757,7 @@ const SHIRTS=['#ffffff','#dfe7f2','#3a5a8c','#2b2f36','#8c2f39','#4c7a5a','#c9b4
 const PANTS=['#2b2f36','#3b4250','#1f2a3a','#5a4a3a','#6b6f78','#252525'];
 const SKINS=['#f1c7a5','#e0ac85','#c68a62','#a8714a','#f5d6bd','#8d5a3b'];
 const UMBS=['#d63a3a','#2f6fd6','#f2c200','#2d2d2d','#3fae6b','#8e44ad'];
+const POLICE_VIA=[[84,61.5]]; // polisin aldığı çalışanın doğu kavşağına yürüdüğü ara nokta(lar) – yerleşkeye göre değişir
 const ENT={ K2:{door:[-13.5,46.6],front:[-13.5,57]}, K3:{door:[-63,46.6],front:[-63,57]}, MAIN:{door:[18,47.6],front:[18,59]}, K1:{door:[55,-47.6],front:[55,-57]} };
 // yürüyüş rotaları (ara noktalar); her ayak navPath ile peyzaj ve binaların etrafından planlanır
 const WALK_ROUTES={ south:[ [[18,62],[18,69],[18,88],[19,102]], [[18,61],[48,61],[48,63.2]], [[18,61],[-22,61],[-22,63.2]], [[18,61],[-72,61],[-72,63.2]], [[84,62],[84,72],[84.2,80]], [[-63,60],[-89,61],[-89,72],[-89.2,80]],
@@ -3368,7 +3798,7 @@ function navPath(ax,az,bx,bz){
 function navRoute(pts){ const out=[pts[0]]; for(let i=1;i<pts.length;i++){ const a=out[out.length-1], b=pts[i]; out.push(...navPath(a[0],a[1],b[0],b[1]),b); } return out; }
 // zemin yüksekliği (insanlar için): gömülü avlu tabanı ve merdiveni, batı şeridinin merdiveni ve terası
 function groundY(x,z){ const C=SITE.court;
-  if(x>C.x0&&x<C.x1&&z>C.z0&&z<C.z1+5){ const fy=.35-C.depth, xs=C.x1-16.5; return (z<C.z0+2.6&&x>xs)?fy+(x-xs)/16.5*C.depth:fy; }
+  if(CUR_SITE==='kule'&&x>C.x0&&x<C.x1&&z>C.z0&&z<C.z1+5){ const fy=.35-C.depth, xs=C.x1-16.5; return (z<C.z0+2.6&&x>xs)?fy+(x-xs)/16.5*C.depth:fy; }
   return terrainH(x,z); }
 const agents=[], freeSlots=[...Array(MAXP).keys()].reverse(), groups=[];
 let lifeT=0, nextSpawn=2, lifeInit=false;
@@ -3506,6 +3936,7 @@ const COURT_DOORS=[-9.5,1.5,13.5];
 function spawnDiner(instant=false){
   const free=SEATS.filter(s=>s.zone==='court'&&!s.taken); if(!free.length) return;
   const social=free.filter(s=>SEATS.some(o=>o.zone==='court'&&o.table===s.table&&o.taken)); const seat=social.length&&Math.random()<.65?pick(social):pick(free);
+  if(CUR_SITE!=='kule'){ const Dn=SITE_DATA[CUR_SITE].diner, p=[Dn.door,Dn.front]; const a=newAgent('diner',p[0][0],p[0][1]); if(!a) return; a.umb=false; sitAt(a,seat,p,[...p].reverse(),R2(40,95),instant); return; }
   const C=SITE.court; let path;
   if(!instant&&Math.random()<.3){ const E=ENT.K1; path=[E.door,E.front,[24,-59.8],[21.4,-59.8],[6,-59.8]]; }
   else { const dx=pick(COURT_DOORS); path=[[dx,C.z1+2.4],[dx,C.z1-.9]]; }
@@ -3681,6 +4112,7 @@ const carList=[]; const AISLE_X=AISLE_X0;
 let ringJU=0, ringJUW=0; // doğu ve batı beyaz yolların halka yola bağlandığı kavşaklar (halka yolu parametresi)
 const ringD=(a,b)=>{ const d=Math.abs(a-b)%1; return Math.min(d,1-d)*ringLen; };
 function outRoute(s){
+  if(s.route) return s.route; // yerleşke otoparkları: park yerinden kavşağa hazır rota
   if(s.lot===3) return [[s.ax,s.az],TRUNK_W.foot,TRUNK_W.conn,TRUNK_W.north,TRUNK_W.south,TRUNK_W.turn,TRUNK_W.gate];
   return s.lot===2 ? [[s.ax,s.az],[...lot2Gate],TRUNK.join,TRUNK.turn,TRUNK.gate]
   : [[s.ax,s.az],[AISLE_X0,TRUNK.north[1]],TRUNK.north,TRUNK.south,TRUNK.turn,TRUNK.gate]; }
@@ -3697,6 +4129,7 @@ function initCars(){
 }
 function ringPos(u,dir,out){ const p=ringCurve.getPointAt(u), t=ringCurve.getTangentAt(u).multiplyScalar(dir); out.x=p.x-t.z*2.2; out.z=p.z+t.x*2.2; out.yaw=Math.atan2(t.x,t.z); return out; }
 function lotMouthBusy(lot){
+  if(CUR_SITE!=='kule'){ const mx=lot===3?-89:84; return carList.some(o=>PATH_STATES.has(o.state)&&Math.hypot(o.rx-mx,o.rz-64)<12); }
   return carList.some(o=>PATH_STATES.has(o.state)&&(lot===3?(o.rx<-84&&o.rz<14):Math.hypot(o.rx-TRUNK.north[0],o.rz-TRUNK.north[1])<15));
 }
 function despawnStuckCar(c){
@@ -3714,8 +4147,8 @@ function departCar(){
   const parked=carList.filter(c=>c.state==='parked'&&c.stall&&!lotMouthBusy(c.stall.lot));
   if(!parked.length) return;
   const c=pick(parked); const s=c.stall; s.car=null; c.stall=null;
-  c.dir=Math.random()<.5?1:-1; c.homeLot=s.lot; c.ju=s.lot===3?ringJUW:ringJU; c.pts=outRoute(s); c.pi=0; c.state='leaving'; c.speed=0; c.off=s.lot===3?1.2:0; c.stuckT=0;
-  c.yaw=s.lot===3?Math.PI/2:s.yaw; c.x=s.x; c.z=s.z; c.rx=c.x; c.rz=c.z;
+  c.dir=Math.random()<.5?1:-1; c.homeLot=s.lot; c.ju=s.lot===3?ringJUW:ringJU; c.pts=outRoute(s); c.pi=0; c.state='leaving'; c.speed=0; c.off=(s.lot===3&&s.hidden)?1.2:0; c.stuckT=0;
+  c.yaw=(s.lot===3&&s.hidden)?Math.PI/2:s.yaw; c.x=s.x; c.z=s.z; c.rx=c.x; c.rz=c.z;
   c.lapDist=R2(.8,2.4)*ringLen; c.traveled=0;
 }
 // Halka yoldaki tüm araçlar (sivil + acil durum + sürekli gezen kar küreme aracı) – takip mesafesi ve kavşak boşluğu için
@@ -3799,7 +4232,7 @@ function updateCars(dt){
     if(c.state==='parked'){ c.rx=c.x; c.rz=c.z; if(c.stall&&c.stall.hidden){ cars.setMatrixAt(c.slot,_zero); carLights.setMatrixAt(c.slot,_zero); continue; } }
     const onLot=c.state==='parked'||inParking(c.rx,c.rz,1)||park2Dist(c.rx,c.rz)<1, ry=rampY(c.rx,c.rz);
     const inG=c.rx>SG.x0&&c.rx<SG.x1+.5&&c.rz>SG.z0&&c.rz<SG.z1; // katlı otopark zemin kat döşemesi
-    const y=inG?.7:ry!=null?ry+.15:onLot?.42:terrainH(c.rx,c.rz)+.3;
+    const y=CUR_SITE!=='kule'?lerp(.41,terrainH(c.rx,c.rz)+.3,smooth(.9,.99,innerE(c.rx,c.rz))):inG?.7:ry!=null?ry+.15:onLot?.42:terrainH(c.rx,c.rz)+.3;
     _q4.setFromAxisAngle(UP,c.yaw);
     _m4.compose(_v4.set(c.rx,y,c.rz),_q4,_v4b.set(CSC,CSC,CSC)); cars.setMatrixAt(c.slot,_m4); carLights.setMatrixAt(c.slot,c.state==='parked'?_zero:_m4);
   }
@@ -3897,10 +4330,10 @@ function endRescue(fire,ok){ const a=emRescue.cat; a.busy=false; a.ry=null; a.tx
 function startPolice(pol){ pol.mission={phase:'toPick'}; pol.target=ringJU; pol.onStop=()=>{ pol.mission.phase='waitPick'; pol.mission.t=0; spawnPoliceWalker(pol,true); }; }
 function spawnPoliceWalker(pol,pick_){ const E=ENT.MAIN, M=pol.mission;
   if(pick_){ const a=newAgent('walker',E.door[0],E.door[1]); if(!a){ M.fail=true; return; } a.member=null; M.who={name:a.name,dept:a.dept}; M.agent=a;
-    a.route=[E.front,[84,61.5],[84.2,70],[84.2,77.2]]; a.onArrive=()=>{ removeAgent(a); M.agent=null; M.phase='away'; pol.state='ring'; pol.target=null; pol.onStop=null; pol.traveled=0; M.awayDist=ringLen*R2(1.3,2.4);
+    a.route=[E.front,...POLICE_VIA,[84.2,70],[84.2,77.2]]; a.onArrive=()=>{ removeAgent(a); M.agent=null; M.phase='away'; pol.state='ring'; pol.target=null; pol.onStop=null; pol.traveled=0; M.awayDist=ringLen*R2(1.3,2.4);
       toast(`🚓 Polis, ${M.who.dept} biriminden ${M.who.name} adlı çalışanı ifade için karakola götürdü.`,'info'); }; }
   else { const a=newAgent('walker',84.2,77.2); if(!a){ M.fail=true; return; } a.name=M.who.name; a.dept=M.who.dept; a.member=null;
-    a.route=[[84.2,70],[84,61.5],E.front,E.door]; a.onArrive=()=>removeAgent(a);
+    a.route=[[84.2,70],...[...POLICE_VIA].reverse(),E.front,E.door]; a.onArrive=()=>removeAgent(a);
     toast(`🚓 Polis ${M.who.name} adlı çalışanı geri bıraktı. Meğer sadece kayıp turnike kartını soracaklarmış.`,'info'); } }
 function stepPolice(pol,dt){ const M=pol.mission; M.t=(M.t||0)+dt;
   if(M.phase==='waitPick'&&(M.fail||M.t>60)){ if(M.agent) removeAgent(M.agent); endPolice(pol); }
@@ -4105,7 +4538,7 @@ function spawnBreadCrumb(sx,sy,sz,tx,ty,tz,water){
 
 function updateHelicopter(dt){
   if(!heliGroup) return;
-  const H=CONFIG.site.helipad, padY=17.20, wMul=WX.spdMul??1;
+  const H=CONFIG.site.helipad, padY=H.y??17.20, wMul=WX.spdMul??1;
   const S=heliObj;
   S.t+=dt*(S.phase==='away'||S.phase==='landed'?1:wMul);
   if(S.phase==='away'){
@@ -4114,7 +4547,7 @@ function updateHelicopter(dt){
     return;
   }
   heliGroup.visible=true;
-  const pStart=V(255,132,215), pHover=V(H.x,33.5,H.z), pPad=V(H.x,padY,H.z), pOut=V(265,142,160);
+  const pStart=V(255,132,215), pHover=V(H.x,padY+16.3,H.z), pPad=V(H.x,padY,H.z), pOut=V(265,142,160);
   // Sis, yağmur, kar ve fırtına koşullarında geliş, iniş, kalkış ve gidiş boyunca hafif rüzgâr salınımı
   const wxSway=clamp(Math.max(WX.fog,WX.rain,WX.snow,WX.storm*1.22),0,1.22);
   if(S.phase==='approach'){
@@ -4647,6 +5080,7 @@ let _camBldgBoxes=null;
 function getCamBldgBoxes(){
   if(_camBldgBoxes) return _camBldgBoxes;
   _camBldgBoxes=[];
+  if(CUR_SITE!=='kule'){ _camBldgBoxes.push(...SITE_DATA[CUR_SITE].camBoxes.map(b=>({...b}))); return _camBldgBoxes; }
   for(const tw of CONFIG.towers){ const info=towerInfo[tw.id], h=(info?.crownTop||160)+6, r=tw.half+4.5;
     _camBldgBoxes.push({x0:tw.pos[0]-r,z0:tw.pos[1]-r,x1:tw.pos[0]+r,z1:tw.pos[1]+r,y0:-5,y1:h}); }
   for(const [cx,cz,hx,hz,bh,openG] of CONFIG.podium.blocks){
@@ -5091,12 +5525,15 @@ function mapWttrCodeToSceneWeather(code){
   if([143,248,260].includes(c)) return 'fog';
   return 'clear';
 }
-async function fetchIstanbulHourWeather(){
+const WX_LOC={ kule:{lat:41.0815,lon:29.0110,name:'İstanbul Avrupa Yakası',wttr:'Levent,Istanbul'},
+  tutom:{lat:40.8336,lon:29.3125,name:'İstanbul Anadolu Yakası',wttr:'Tuzla,Istanbul'},
+  atom:{lat:39.9334,lon:32.8597,name:'Ankara',wttr:'Ankara'} };
+async function fetchIstanbulHourWeather(site=CUR_SITE){ const LOC=WX_LOC[site]||WX_LOC.kule;
   const istHourStr=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',hour12:false}).format(new Date());
   const istHour=parseInt(istHourStr,10)||0;
   // 1) Open-Meteo (İstanbul 41.0082, 28.9784 — anlık + tam o saatin meteoroloji kodu)
   try{
-    const u='https://api.open-meteo.com/v1/forecast?latitude=41.0082&longitude=28.9784&current=temperature_2m,weather_code,rain,showers,snowfall&hourly=temperature_2m,weather_code,rain,showers,snowfall&forecast_days=1&timezone=Europe%2FIstanbul';
+    const u='https://api.open-meteo.com/v1/forecast?latitude='+LOC.lat+'&longitude='+LOC.lon+'&current=temperature_2m,weather_code,rain,showers,snowfall&hourly=temperature_2m,weather_code,rain,showers,snowfall&forecast_days=1&timezone=Europe%2FIstanbul';
     const r=await fetch(u,{cache:'no-store'});
     if(r.ok){
       const j=await r.json();
@@ -5114,7 +5551,7 @@ async function fetchIstanbulHourWeather(){
   }catch(e){}
   // 2) Yedek: wttr.in İstanbul anlık saat verisi
   try{
-    const r=await fetch('https://wttr.in/Istanbul?format=j1',{cache:'no-store'});
+    const r=await fetch('https://wttr.in/'+encodeURIComponent(LOC.wttr)+'?format=j1',{cache:'no-store'});
     if(r.ok){
       const j=await r.json();
       const cc=j?.current_condition?.[0];
@@ -5125,17 +5562,24 @@ async function fetchIstanbulHourWeather(){
   }catch(e){}
   return null;
 }
+const liveWxDone={};
 function initLiveIstanbulWeather(){
   addEventListener('pagehide',()=>{ if(AUTO_WX.active&&!AUTO_WX.stopped){ DB.view.weather='clear'; saveLocalPrefs(); } });
-  fetchIstanbulHourWeather().then(info=>{
-    if(!info || AUTO_WX.stopped) return;
+  runLiveSiteWeather(CUR_SITE);
+}
+// yerleşkenin bulunduğu şehrin o saatteki havası: açılışta ve bir yerleşke bu oturumda ilk kez açıldığında uygulanır
+function runLiveSiteWeather(site){
+  if(liveWxDone[site]||AUTO_WX.stopped) return; liveWxDone[site]=true;
+  const LOC=WX_LOC[site]||WX_LOC.kule;
+  fetchIstanbulHourWeather(site).then(info=>{
+    if(!info || AUTO_WX.stopped || CUR_SITE!==site) return;
     const {w,temp,hour}=info;
     const L={clear:'Açık / Güneşli',rain:'Yağmurlu',snow:'Karlı',fog:'Sisli',storm:'Fırtınalı'};
     setWeather(w,true);
     AUTO_WX.active=true;
     AUTO_WX.snowEndAt=w==='snow'?performance.now()+60*1000:0;
     if(w!=='clear'){
-      toast(`🌦 İstanbul anlık (${hour} · ${temp}°C): ${L[w]} — 1 dk sonra güneşliye dönecek`,'info',3600);
+      toast(`🌦 ${LOC.name} anlık (${hour} · ${temp}°C): ${L[w]} — 1 dk sonra güneşliye dönecek`,'info',3600);
       clearTimeout(AUTO_WX.t2);
       AUTO_WX.t2=setTimeout(()=>{
         if(AUTO_WX.stopped) return;
@@ -5333,9 +5777,15 @@ let saveT=null, cloudSaveT=null, lastSavedToast=0;
 const DEFAULT_SHEET_ID='1JK9sMVPgdKT76H0nBrXooU5YYm3hNM91OnOQbrx0EJ4';
 const CLOUD={ pulledOnce:false, status:'idle', msg:'Google Drive senkronizasyonu hazır', lastSync:0, lastSentJson:'', busy:false, authBlocked:false, gvizOnly:false, autoTimer:null };
 function statePayloadObj(){ return { floors:DB.floors, activity:DB.activity, reminders:DB.reminders, team:DB.team, teamVersion:DB.teamVersion }; }
-function buildFlatTasksForCloud(){
+// Yerleşke anahtarları: her yerleşkenin görev/not/aktivite verisi Google Sheets’te ayrı kayıtta ve ayrı “Görevler” sekmesinde tutulur.
+// Sunucudaki Apps Script bu anahtarları tanımıyorsa (eski sürüm) tüm yerleşkeler tek “state” kaydında, kat anahtarlarıyla ayrışmış olarak saklanır.
+const SITE_CLOUD_KEY={kule:'state',atom:'state_atom',tutom:'state_tutom'};
+function siteOfKey(k){ const f=floorByKey.get(k); if(f) return f.isSpace?'kule':(f.tw.site||'kule'); return /^AT-/.test(k)?'atom':/^T(A|B|C|D|E1|E2|E3)-/.test(k)?'tutom':'kule'; }
+function sitePayloadObj(site){ const fl={}; for(const [k,v] of Object.entries(DB.floors)) if(siteOfKey(k)===site) fl[k]=v;
+  return { site, floors:fl, activity:DB.activity.filter(a=>siteOfKey(a.floor||'')===site), reminders:DB.reminders.filter(r=>siteOfKey(r.floor||'')===site), team:DB.team, teamVersion:DB.teamVersion }; }
+function buildFlatTasksForCloud(site){
   const out=[];
-  for(const f of allUnits()){ const d=DB.floors[f.key]; if(!d||!Array.isArray(d.tasks)) continue;
+  for(const f of allUnits()){ if(site&&siteOfKey(f.key)!==site) continue; const d=DB.floors[f.key]; if(!d||!Array.isArray(d.tasks)) continue;
     for(const t of d.tasks){ const cl=t.checklist||[];
       out.push({ key:f.key, tower:f.tw.name, floor:f.label, floorName:d.name||'', id:t.id, title:t.title, desc:t.desc||'',
         status:STATUS_L[t.status]||t.status, priority:PRIO_L[t.priority]||t.priority, disc:DISC_L[t.disc]||'',
@@ -5388,13 +5838,13 @@ function cloudGvizRead(sheetId,sheetName='Untitled',timeoutMs=7500){
     document.head.appendChild(s);
   });
 }
-async function cloudPullRaw(kind='state'){
+async function cloudPullRaw(kind='state'){ const isState=kind==='state'||kind.startsWith('state_');
   const url=(DEFAULT_CLOUD_URL||DB.settings.cloudUrl||'').trim();
   const sep=url.includes('?')?'&':'?';
   // 1) Doğrudan fetch (credentials:'omit' ile Access-Control-Allow-Origin:* lokal file:// dahil çalışır)
   if(url){
     try{
-      const res=await fetch(`${url}${sep}key=${kind}&action=${kind==='changelog'?'changelog':'load'}&t=${Date.now()}`,{ method:'GET', credentials:'omit', redirect:'follow', cache:'no-store' });
+      const res=await fetch(`${url}${sep}key=${kind}&site=${kind.replace(/^state_?/,'')||'kule'}&action=${kind==='changelog'?'changelog':'load'}&t=${Date.now()}`,{ method:'GET', credentials:'omit', redirect:'follow', cache:'no-store' });
       if(res.ok){
         const txt=(await res.text()).trim();
         if(txt.startsWith('{')||txt.startsWith('[')){ CLOUD.authBlocked=false; CLOUD.gvizOnly=false; return txt; }
@@ -5404,11 +5854,11 @@ async function cloudPullRaw(kind='state'){
   // 2) Lokal file:// dahil her ortamda CORS engeline takılmayan JSONP (<script>) dene
   if(url){
     try{
-      const data=await cloudJsonp(url,{ key:kind, action:kind==='changelog'?'changelog':'load', t:Date.now() },4500);
+      const data=await cloudJsonp(url,{ key:kind, site:kind.replace(/^state_?/,'')||'kule', action:kind==='changelog'?'changelog':'load', t:Date.now() },4500);
       if(data && typeof data==='object'){ CLOUD.authBlocked=false; CLOUD.gvizOnly=false; return JSON.stringify(data); }
     }catch(e){}
   }
-  // 3) Eğer kullanıcı Google Drive tablosunu "Bağlantıya sahip olan herkes" yaptıysa gviz JSONP ile doğrudan online Tower tablosundan oku
+  // 3) Eğer kullanıcı Google Drive tablosunu "Bağlantıya sahip olan herkes" yaptıysa gviz JSONP ile doğrudan online ProjectManagement tablosundan oku
   try{
     const gv=kind==='changelog'
       ? await cloudGvizRead(DEFAULT_SHEET_ID,'Changelogs')
@@ -5416,34 +5866,35 @@ async function cloudPullRaw(kind='state'){
     if(gv&&gv.rows){
       CLOUD.gvizOnly=true;
       if(kind==='changelog') return JSON.stringify({ ok:true, rows:gv.rows });
-      const stRow=gv.rows.find(r=>r[0]==='state'), clRow=gv.rows.find(r=>r[0]==='changelog');
+      const stRow=gv.rows.find(r=>r[0]===(isState?kind:'state'))||gv.rows.find(r=>r[0]==='state'), clRow=gv.rows.find(r=>r[0]==='changelog');
       if(stRow){
-        return JSON.stringify({ ok:true, key:'state', data_json:stRow[1]||'{}', updated_at:stRow[2]||'', changelog:clRow?clRow[1]:undefined, source:'gviz' });
+        return JSON.stringify({ ok:true, key:stRow[0], data_json:stRow[1]||'{}', updated_at:stRow[2]||'', changelog:clRow?clRow[1]:undefined, source:'gviz' });
       }
     }
   }catch(e){}
   return null;
 }
-function buildCloudBody(stateJson,nowIso){
+function buildCloudBody(stateJson,nowIso,key='state',site=null){
+  const obj=site?sitePayloadObj(site):statePayloadObj();
   return JSON.stringify({
-    action:'save', op:'set', key:'state',
+    action:'save', op:'set', key, site:site||'all',
     data_json:stateJson, value:stateJson,
-    state:statePayloadObj(), data:statePayloadObj(),
-    tasks:buildFlatTasksForCloud(),
+    state:obj, data:obj,
+    tasks:buildFlatTasksForCloud(site),
     updated_at:nowIso, updated_by:DB.settings.me||'Kullanıcı'
   });
 }
-async function cloudPushViaJsonp(url,stateJson,nowIso){
+async function cloudPushViaJsonp(url,stateJson,nowIso,key='state'){
   const compact=JSON.stringify({ data_json:stateJson, updated_at:nowIso, updated_by:DB.settings.me||'Kullanıcı' });
   const b64=utf8ToB64Url(compact);
   if(b64.length<=3400){
-    const r=await cloudJsonp(url,{ action:'save_b64', b64, t:Date.now() });
+    const r=await cloudJsonp(url,{ action:'save_b64', key, b64, t:Date.now() });
     return !!(r&&r.ok&&r.updated_at);
   }
   if(b64.length<=250000){
     const CH=3200, total=Math.ceil(b64.length/CH), id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     for(let idx=0;idx<total;idx++){
-      const r=await cloudJsonp(url,{ action:'save_chunk', id, idx, total, b64:b64.slice(idx*CH,(idx+1)*CH), t:Date.now() });
+      const r=await cloudJsonp(url,{ action:'save_chunk', key, id, idx, total, b64:b64.slice(idx*CH,(idx+1)*CH), t:Date.now() });
       if(!r||!r.ok) return false;
       if(idx===total-1) return !!r.updated_at;
     }
@@ -5467,9 +5918,16 @@ function sameCloudFloors(a,b){
 async function cloudPushState(manual=false){
   const url=(DEFAULT_CLOUD_URL||DB.settings.cloudUrl||'').trim();
   if(!url||(!manual&&DB.settings.cloudSync===false)) return false;
-  if(!CLOUD.pulledOnce){ if(manual) toast('Önce online Tower tablosu okunmalı; boş veriyle üzerine yazılmaz','err',3200); return false; }
+  if(!CLOUD.pulledOnce){ if(manual) toast('Önce online ProjectManagement tablosu okunmalı; boş veriyle üzerine yazılmaz','err',3200); return false; }
   const stateJson=JSON.stringify(statePayloadObj());
   if(!manual && stateJson===CLOUD.lastSentJson) return true;
+  if(CLOUD.split){ CLOUD.busy=true; CLOUD.status='saving'; CLOUD.msg='⏳ Google Drive’a yazılıyor (yerleşke bazında)…'; refreshCloudPill();
+    let ok=true; CLOUD.lastSite=CLOUD.lastSite||{};
+    for(const site of SITE_ORDER){ const sj=JSON.stringify(sitePayloadObj(site)); if(!manual&&sj===CLOUD.lastSite[site]) continue;
+      const r=await cloudPushOne(url,sj,SITE_CLOUD_KEY[site],site); if(r) CLOUD.lastSite[site]=sj; else ok=false; }
+    CLOUD.busy=false;
+    if(ok){ CLOUD.lastSentJson=stateJson; CLOUD.lastSync=Date.now(); CLOUD.status='ok'; CLOUD.authBlocked=false; CLOUD.msg=`✓ Google Drive’a yazıldı (${pad(new Date().getHours())}:${pad(new Date().getMinutes())} · yerleşke bazında)`; refreshCloudPill(); if(manual) toast('Görevler yerleşke bazında Google Drive dosyasına yazıldı','ok'); return true; }
+    CLOUD.status='err'; CLOUD.authBlocked=true; CLOUD.msg='⚠ Drive’a yazılamadı (Apps Script izni / dağıtımı kontrol edilmeli)'; refreshCloudPill(); if(manual) toast('Google Drive’a yazılamadı','err',3200); return false; }
   CLOUD.busy=true; CLOUD.status='saving'; CLOUD.msg='⏳ Google Drive’a yazılıp doğrulanıyor…'; refreshCloudPill();
   const nowIso=new Date().toISOString();
   const body=buildCloudBody(stateJson,nowIso);
@@ -5516,6 +5974,23 @@ async function cloudPushState(manual=false){
   if(manual) toast('Google Drive’a yazılamadı: Drive dosya paylaşımı dışında Apps Script dağıtımında da “Herkes” seçilmeli (Ayarlar’daki 3 adımı uygulayın)','err',3800);
   return false;
 }
+// tek bir anahtara yazma + doğrulama (yerleşke modu)
+async function cloudPushOne(url,sj,key,site){
+  const nowIso=new Date().toISOString(), sep=url.includes('?')?'&':'?', postUrl=`${url}${sep}key=${key}&site=${site}&action=save`, body=buildCloudBody(sj,nowIso,key,site);
+  try{ if(await cloudPushViaJsonp(url,sj,nowIso,key)) return true; }catch(e){}
+  try{ const res=await fetch(postUrl,{ method:'POST', credentials:'omit', redirect:'follow', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body });
+    if(res.ok){ const t=(await res.text()).trim(); if(t.startsWith('{')||t==='ok'||t==='OK') return true; } }catch(e){}
+  try{ await fetch(postUrl,{ method:'POST', mode:'no-cors', credentials:'omit', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body });
+    await new Promise(r=>setTimeout(r,750)); const chk=await cloudPullRaw(key); let j=null; try{ j=JSON.parse(chk); }catch(e){}
+    if(j&&j.updated_at===nowIso) return true; }catch(e){}
+  return false;
+}
+// sunucu yerleşke anahtarlarını tanıyor mu? (yeni Apps Script) – bir kez yoklanır
+async function detectCloudSplit(){
+  if(CLOUD.split!==undefined) return CLOUD.split;
+  try{ const t=await cloudPullRaw('state_atom'); const j=t?JSON.parse(t):null; CLOUD.split=!!(j&&j.key==='state_atom'&&!CLOUD.gvizOnly); }catch(e){ CLOUD.split=false; }
+  return CLOUD.split;
+}
 function extractCloudState(raw){
   try{
     const j=typeof raw==='string'?JSON.parse(raw):raw;
@@ -5538,12 +6013,20 @@ function extractCloudState(raw){
 async function cloudPullState(manual=false){
   const url=(DEFAULT_CLOUD_URL||DB.settings.cloudUrl||'').trim();
   if(!url) return false;
-  if(manual){ CLOUD.status='saving'; CLOUD.msg='⏳ Online Tower dosyasından okunuyor…'; refreshCloudPill(); }
+  if(manual){ CLOUD.status='saving'; CLOUD.msg='⏳ Online ProjectManagement dosyasından okunuyor…'; refreshCloudPill(); }
   try{
+    const split=await detectCloudSplit();
     const txt=await cloudPullRaw('state');
     if(!txt) throw new Error('pull_failed');
     const cl=parseSheetChangelog(txt); if(cl&&cl.length) cachedSheetChangelog=cl;
-    const st=extractCloudState(txt);
+    let st=extractCloudState(txt);
+    if(split){ const parts={kule:st};
+      for(const site of ['atom','tutom']){ const t2=await cloudPullRaw(SITE_CLOUD_KEY[site]); parts[site]=t2?extractCloudState(t2):null; }
+      const m={floors:{},activity:[],reminders:[],team:(st&&st.team)||parts.atom?.team||parts.tutom?.team||[],teamVersion:st?.teamVersion};
+      for(const site of SITE_ORDER){ const p=parts[site]; if(!p) continue;
+        for(const [k,v] of Object.entries(p.floors||{})) if(siteOfKey(k)===site) m.floors[k]=v;
+        m.activity.push(...(p.activity||[]).filter(a=>siteOfKey(a.floor||'')===site)); m.reminders.push(...(p.reminders||[]).filter(r=>siteOfKey(r.floor||'')===site)); }
+      m.activity.sort((a,b)=>(b.ts||0)-(a.ts||0)); st=m; }
     if(st){
       const v=validateImport({ data:st });
       if(!v.error){
@@ -5553,6 +6036,7 @@ async function cloudPullState(manual=false){
         if(Array.isArray(v.data.team)&&v.data.team.length) DB.team=v.data.team;
         CLOUD.pulledOnce=true;
         CLOUD.lastSentJson=JSON.stringify(statePayloadObj());
+        if(CLOUD.split){ CLOUD.lastSite={}; for(const site of SITE_ORDER) CLOUD.lastSite[site]=JSON.stringify(sitePayloadObj(site)); }
         statsCache.clear();
         updateFloorVisuals(); updateIndicators(); updatePins(); renderSummary(); updateBell();
         if(panelFloor) renderPanel(true);
@@ -5560,9 +6044,9 @@ async function cloudPullState(manual=false){
         CLOUD.lastSync=Date.now();
         CLOUD.msg=CLOUD.gvizOnly
           ? `✓ Online okundu (${v.counts.tasks} görev · yazma için Apps Script “Herkes” olmalı)`
-          : `✓ Online Tower senkronize (${pad(new Date().getHours())}:${pad(new Date().getMinutes())} · ${v.counts.tasks} görev)`;
+          : `✓ Online ProjectManagement senkronize (${pad(new Date().getHours())}:${pad(new Date().getMinutes())} · ${v.counts.tasks} görev)`;
         refreshCloudPill();
-        if(manual) toast(`Online Tower dosyasından yüklendi (${v.counts.tasks} görev, ${v.counts.notes} not)`,'ok');
+        if(manual) toast(`Online ProjectManagement dosyasından yüklendi (${v.counts.tasks} görev, ${v.counts.notes} not)`,'ok');
         return true;
       }
     }
@@ -5571,9 +6055,9 @@ async function cloudPullState(manual=false){
     throw new Error('no_state');
   }catch(e){
     CLOUD.status='err';
-    CLOUD.msg='⚠ Online Tower dosyasına erişilemedi';
+    CLOUD.msg='⚠ Online ProjectManagement dosyasına erişilemedi';
     refreshCloudPill();
-    if(manual) toast('Online Tower dosyasından okunamadı: bağlantıyı veya Apps Script iznini kontrol edin','err',3600);
+    if(manual) toast('Online ProjectManagement dosyasından okunamadı: bağlantıyı veya Apps Script iznini kontrol edin','err',3600);
     return false;
   }
 }
@@ -5602,7 +6086,9 @@ addEventListener('pagehide',()=>{
   if(stateJson===CLOUD.lastSentJson) return;
   try{
     const sep=url.includes('?')?'&':'?';
-    navigator.sendBeacon?.(`${url}${sep}key=state&action=save`,new Blob([buildCloudBody(stateJson,new Date().toISOString())],{type:'text/plain;charset=utf-8'}));
+    if(CLOUD.split){ for(const site of SITE_ORDER){ const sj=JSON.stringify(sitePayloadObj(site)); if(sj===(CLOUD.lastSite||{})[site]) continue;
+        navigator.sendBeacon?.(`${url}${sep}key=${SITE_CLOUD_KEY[site]}&site=${site}&action=save`,new Blob([buildCloudBody(sj,new Date().toISOString(),SITE_CLOUD_KEY[site],site)],{type:'text/plain;charset=utf-8'})); } }
+    else navigator.sendBeacon?.(`${url}${sep}key=state&action=save`,new Blob([buildCloudBody(stateJson,new Date().toISOString())],{type:'text/plain;charset=utf-8'}));
   }catch(e){}
 });
 function persist(silent=false){
@@ -5742,7 +6228,7 @@ function resetFullScene(){
 }
 const VIEWS=[['general','home','Genel'],['K1','tower','Kule 1'],['K2','tower','Kule 2'],['K3','tower','Kule 3'],['bird','bird','Kuşbakışı']];
 function initViews(){
-  $('#views').innerHTML=VIEWS.map(([k,i,l])=>`<button data-v="${k}" title="${l}">${ic(i)}<span class="vt">${l}</span></button>`).join('')+`<hr><button data-v="dir" title="Alanlar ve kat rehberi (A)">${ic('pin')}<span class="vt">Alanlar</span></button><button data-v="reset" title="Görünümü, zamanı, havayı ve tarzı sıfırla (R)">${ic('reset')}<span class="vt">Sıfırla</span></button>`;
+  $('#views').innerHTML=siteViewsList().map(([k,i,l])=>`<button data-v="${k}" title="${l}">${ic(i)}<span class="vt">${l}</span></button>`).join('')+`<hr><button data-v="dir" title="Alanlar ve kat rehberi (A)">${ic('pin')}<span class="vt">Alanlar</span></button><button data-v="reset" title="Görünümü, zamanı, havayı ve tarzı sıfırla (R)">${ic('reset')}<span class="vt">Sıfırla</span></button>`;
   $('#views').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; const v=b.dataset.v;
     if(v==='dir'){ openDirectory(); return; }
     if(v==='reset'){ resetFullScene(); return; }
@@ -6250,12 +6736,12 @@ async function restoreBackup(){
   dataChanged(false); persist(true); toast('Oturum yedeği geri yüklendi ve online tabloya yazılıyor','ok'); return true;
 }
 async function resetAll(){
-  if(!await confirmBox('<b>Tüm görevler, notlar, kat bilgileri ve aktivite kaydı sıfırlanıp online Tower dosyasına işlenecek.</b><br>İşlemden önce oturum içi geri dönüş yedeği alınır.','Tümünü sıfırla')) return false;
+  if(!await confirmBox('<b>Tüm görevler, notlar, kat bilgileri ve aktivite kaydı sıfırlanıp online ProjectManagement dosyasına işlenecek.</b><br>İşlemden önce oturum içi geri dönüş yedeği alınır.','Tümünü sıfırla')) return false;
   backupNow(); undoStack.push(snapshot()); DB.floors={}; DB.activity=[]; DB.reminders=[]; dataChanged(false); persist(true); toast('Tüm veri sıfırlandı','ok'); return true;
 }
 
 /* ==========================================================================
-   AYARLAR ve YARDIM (Tüm veriler ve sürüm notları online Tower dosyasından çekilir)
+   AYARLAR ve YARDIM (Tüm veriler ve sürüm notları online ProjectManagement dosyasından çekilir)
    ========================================================================== */
 function openSettings(){
   const S=DB.settings, b=getBackup(), cs=getStoredConsent();
@@ -6383,8 +6869,8 @@ function openHelp(tab='kosullar'){
   const E=m.el, B=$('#hlp-body',E); let cur=initTab;
   const renderCL=(list)=>{
     if(!list||!list.length){
-      B.innerHTML=`<div class="empty"><b>Sürüm notları online Tower dosyasından yüklenemedi</b><p class="hint">İnternet bağlantınızı kontrol edip tekrar deneyin.</p><button class="btn sm primary" id="cl-retry" type="button">↻ Tekrar Yükle</button></div>`;
-      const btn=$('#cl-retry',B); if(btn) btn.onclick=()=>{ B.innerHTML='<div class="empty">⏳ Online Tower tablosundan sürüm notları çekiliyor…</div>'; fetchOnlineChangelogs().then(l=>{ if(cur==='changelog') renderCL(l); }); };
+      B.innerHTML=`<div class="empty"><b>Sürüm notları online ProjectManagement dosyasından yüklenemedi</b><p class="hint">İnternet bağlantınızı kontrol edip tekrar deneyin.</p><button class="btn sm primary" id="cl-retry" type="button">↻ Tekrar Yükle</button></div>`;
+      const btn=$('#cl-retry',B); if(btn) btn.onclick=()=>{ B.innerHTML='<div class="empty">⏳ Online ProjectManagement tablosundan sürüm notları çekiliyor…</div>'; fetchOnlineChangelogs().then(l=>{ if(cur==='changelog') renderCL(l); }); };
       return;
     }
     B.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
@@ -6417,7 +6903,7 @@ function openHelp(tab='kosullar'){
       B.innerHTML=`<div class="help" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px">
       <div><h4>Nasıl kullanılır?</h4><ul>
         <li><b>Kat seçimi:</b> Fareyle bir katın üzerine gelin; kat parlar ve dışarı çıkar. Tıklayınca sağda <b>kat detay paneli</b> açılır.</li>
-        <li><b>Görevler & Online Kayıt:</b> Tüm görevler, notlar ve sürüm geçmişi yerel kodda tutulmaz; doğrudan online <b>Tower</b> Google Sheets tablosundan (<code>Info</code>, <code>Görevler</code>, <code>Changelogs</code>) çekilir ve eşitlenir.</li>
+        <li><b>Görevler & Online Kayıt:</b> Tüm görevler, notlar ve sürüm geçmişi yerel kodda tutulmaz; doğrudan online <b>ProjectManagement</b> Google Sheets tablosundan (<code>Info</code>, <code>Görevler</code>, <code>Changelogs</code>) çekilir ve eşitlenir.</li>
         <li><b>Notlar & Aktivite:</b> Markdown destekli renkli yapışkan notlar ve kattaki tüm değişikliklerin zaman çizelgesi.</li>
         <li><b>Görünüm & Tarz:</b> X-Ray kat dilimlerini gösterir; Isı haritası katları yoğunluğa göre renklendirir. Normal, Blender, Cyberpunk ve Steampunk tarzları birlikte kullanılabilir (Yüksek grafik modunda ek şelaleler, düşen kaya parçacıkları ve kuş sürüsü aktifleşir).</li>
         <li><b>Yönetim Paneli (<kbd>D</kbd>):</b> Özet, tüm görevlerin kat/durum/açıklama olarak okunabildiği <b>İşler</b> sekmesi, kişi bazında görev dağılımı, 30 günlük ajanda ve ekip düzenleme.</li>
@@ -6430,7 +6916,7 @@ function openHelp(tab='kosullar'){
       if(cachedSheetChangelog&&cachedSheetChangelog.length){
         renderCL(cachedSheetChangelog);
       } else {
-        B.innerHTML='<div class="empty">⏳ Online Tower dosyasından sürüm notları yükleniyor…</div>';
+        B.innerHTML='<div class="empty">⏳ Online ProjectManagement dosyasından sürüm notları yükleniyor…</div>';
       }
       fetchOnlineChangelogs().then(list=>{
         if(cur==='changelog') renderCL(list);
@@ -6770,7 +7256,7 @@ function openDashboard(tab='ozet'){
           <td><div class="chips">${DISC.map(([d,l,c])=>`<button class="chip ${(mb.disc||[]).includes(d)?'on':''}" data-d="${d}" style="${(mb.disc||[]).includes(d)?'background:'+c+'55':''}">${l}</button>`).join('')}</div></td><td><button class="btn icon sm danger" data-del title="Ekipten çıkar">${ic('trash')}</button></td></tr>`).join('')}
         </tbody></table><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" id="tm-add">${ic('plus')}Üye ekle</button><button class="btn sm" id="tm-reset">Ekibi tablodan yükle</button></div>`;
       $('#tm-add',E).onclick=()=>{ mutate(()=>DB.team.push({id:uid(),name:'Yeni Üye',role:'',group:'',disc:[]})); draw(); };
-      $('#tm-reset',E).onclick=async()=>{ if(await confirmBox('Ekip listesi online Tower tablosundan yeniden yüklensin mi? (Kaydedilmemiş yerel değişiklikler kaybolur)','Yükle',false)){ await cloudPullState(true); draw(); } };
+      $('#tm-reset',E).onclick=async()=>{ if(await confirmBox('Ekip listesi online ProjectManagement tablosundan yeniden yüklensin mi? (Kaydedilmemiş yerel değişiklikler kaybolur)','Yükle',false)){ await cloudPullState(true); draw(); } };
     }
   };
   E.addEventListener('click',e=>{
@@ -6810,7 +7296,7 @@ addEventListener('keydown',e=>{
 });
 
 /* ==========================================================================
-   BAŞLAT (Görevler ve Sürüm Notları gömülü tutulmaz; online Tower tablosundan çekilir)
+   BAŞLAT (Görevler ve Sürüm Notları gömülü tutulmaz; online ProjectManagement tablosundan çekilir)
    ========================================================================== */
 // ---- Üst bar seçicileri: yerel <select> gizli veri kaynağı olarak kalır; görünen kısım küçük, kaydırılabilir açılır panel ----
 //      (seçim yerel select’e yazılıp 'change' tetiklenir: mevcut işleyiciler, kısayollar ve kayıt aynen çalışır)
@@ -6846,9 +7332,166 @@ function initConsentGate(){
   loaderShownAt=window.__kuleLoaderShownAt||performance.now();
   if(DB.settings.sound) audioEnable(true,true);
 }
+
+/* ==========================================================================
+   YERLEŞKE DEĞİŞTİRME (sol üstteki simge): Kule → ATOM → TUTOM → Kule
+   Her yerleşkenin ada içi nesneleri ayrı bir three.js katmanındadır (Kule: 1, ATOM: 2, TUTOM: 3); kamera, gölge
+   kamerası ve seçim ışını yalnızca ortak katman (0) + etkin yerleşkenin katmanını görür. Kule’nin halka yol içinde
+   kalan nesneleri açılışta konumlarına göre ayrıştırılır (birleşik geometriler üçgen bazında bölünür).
+   ========================================================================== */
+const _ZM=new THREE.Matrix4().makeScale(0,0,0);
+let terrOrigPos=null, terrOrigCol=null, sitesInited=false;
+function classifyKuleInner(){
+  const L=SITE_LAYER.kule, _v=new THREE.Vector3(), _b=new THREE.Box3(), M=new THREE.Matrix4(), cl=new THREE.Color();
+  scene.updateMatrixWorld(true);
+  towersGroup.traverse(o=>{ if(!o.userData.siteTag) o.layers.set(L); });
+  holidayGroup.traverse(o=>o.layers.set(L));
+  const skip=new Set([terrainMesh,...airships.map(a=>a.g)]);
+  const byCenter=o=>{ o.getWorldPosition(_v); const g=o.geometry; if(g&&g.attributes&&g.attributes.position&&!o.isSprite){ if(!g.boundingBox) g.computeBoundingBox(); _b.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if(isFinite(_b.min.x)) _b.getCenter(_v); }
+    if(inSiteZone(_v.x,_v.z)) o.layers.set(L); };
+  const split=o=>{ let g=o.geometry; if(!g||!g.attributes||!g.attributes.position) return false;
+    if(Array.isArray(o.material)||(g.groups&&g.groups.length>1)) return false;
+    for(const a of Object.values(g.attributes)) if(a.isInterleavedBufferAttribute) return false;
+    if(g.morphAttributes&&Object.keys(g.morphAttributes).length) return false;
+    const step=o.isLineSegments?2:o.isMesh?3:0; if(!step) return false;
+    if(g.index) g=g.toNonIndexed();
+    const pos=g.attributes.position, n=pos.count-pos.count%step, inn=[], out=[];
+    for(let i=0;i<n;i+=step){ let x=0,z=0; for(let k=0;k<step;k++){ _v.fromBufferAttribute(pos,i+k).applyMatrix4(o.matrixWorld); x+=_v.x; z+=_v.z; } (inSiteZone(x/step,z/step)?inn:out).push(i); }
+    if(!inn.length) return true;
+    if(!out.length){ o.layers.set(L); return true; }
+    const mk=list=>{ const ng=new THREE.BufferGeometry(); for(const [nm,a] of Object.entries(g.attributes)){ const sz=a.itemSize, arr=new a.array.constructor(list.length*step*sz); let w=0;
+        for(const i of list){ arr.set(a.array.subarray(i*sz,(i+step)*sz),w); w+=step*sz; } ng.setAttribute(nm,new THREE.BufferAttribute(arr,sz,a.normalized)); }
+      ng.computeBoundingBox(); ng.computeBoundingSphere(); return ng; };
+    const gi=mk(inn); o.geometry=mk(out);
+    const c=o.isLineSegments?new THREE.LineSegments(gi,o.material):new THREE.Mesh(gi,o.material);
+    c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); c.castShadow=o.castShadow; c.receiveShadow=o.receiveShadow;
+    c.renderOrder=o.renderOrder; c.frustumCulled=o.frustumCulled; c.visible=o.visible; c.userData={...o.userData,kuleInner:true}; c.layers.set(L); o.parent.add(c); return true; };
+  const inst=o=>{ const n=Math.min(o.userData.maxCount??o.count,o.instanceMatrix.count), idx=[];
+    for(let i=0;i<n;i++){ o.getMatrixAt(i,M); const e=M.elements; if(Math.abs(e[0])+Math.abs(e[1])+Math.abs(e[5])+Math.abs(e[10])<1e-7) continue;
+      _v.setFromMatrixPosition(M).applyMatrix4(o.matrixWorld); if(inSiteZone(_v.x,_v.z)) idx.push(i); }
+    if(!idx.length) return;
+    const c=new THREE.InstancedMesh(o.geometry,o.material,idx.length);
+    idx.forEach((i,k)=>{ o.getMatrixAt(i,M); c.setMatrixAt(k,M); if(o.instanceColor){ o.getColorAt(i,cl); c.setColorAt(k,cl); } o.setMatrixAt(i,_ZM); });
+    o.instanceMatrix.needsUpdate=true; if(c.instanceColor) c.instanceColor.needsUpdate=true; o.boundingSphere=null; o.boundingBox=null;
+    c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); c.castShadow=o.castShadow; c.receiveShadow=o.receiveShadow; c.renderOrder=o.renderOrder; c.frustumCulled=o.frustumCulled;
+    c.userData={kuleInner:true}; c.computeBoundingSphere(); c.layers.set(L); o.parent.add(c); };
+  const visit=o=>{ if(skip.has(o)||o.userData.keepOuter||o.userData.siteTag) return;
+    if(o.isInstancedMesh) inst(o);
+    else if(o.isMesh||o.isLineSegments){ if(!split(o)) byCenter(o); }
+    else if(o.isLine||o.isPoints||o.isSprite) byCenter(o);
+    for(const c of [...o.children]) visit(c); };
+  for(const r of [islandGroup,cyberGroup,steamGroup]) for(const c of [...r.children]) visit(c);
+}
+function siteGrass(x,z,c){ const n=fbm(x*.025,z*.025,3), n2=vnoise(x*.18,z*.18);
+  c.copy(GRASS_A).lerp(GRASS_B,n).lerp(DRY,smooth(.62,.85,fbm(x*.008+9,z*.008,2))*.35).lerp(GRASS_C,smooth(.7,.95,n2)*.25); return c; }
+function applyTerrainSite(site){
+  const g=terrainMesh.geometry, pa=g.attributes.position, ca=g.attributes.color;
+  if(!terrOrigPos){ terrOrigPos=pa.array.slice(); terrOrigCol=ca.array.slice(); }
+  if(site==='kule'){ pa.array.set(terrOrigPos); ca.array.set(terrOrigCol); }
+  else { const c=new THREE.Color();
+    for(let i=0;i<pa.count;i++){ const x=terrOrigPos[i*3], z=terrOrigPos[i*3+2], w=siteBlend(x,z);
+      pa.array[i*3+1]=lerp(.35,terrOrigPos[i*3+1],w); siteGrass(x,z,c);
+      if(w>0) for(const f of SITE_FOOT[site]||[]) if(f.hit(x,z)){ pa.array[i*3+1]=Math.min(pa.array[i*3+1],Math.max(f.y,siteGroundH(x,z)+.07)-.14); break; }
+      ca.array[i*3]=lerp(c.r,terrOrigCol[i*3],w); ca.array[i*3+1]=lerp(c.g,terrOrigCol[i*3+1],w); ca.array[i*3+2]=lerp(c.b,terrOrigCol[i*3+2],w); } }
+  pa.needsUpdate=true; ca.needsUpdate=true; g.computeVertexNormals(); g.computeBoundingSphere();
+  const C=CONFIG.site.court; if(site==='kule') COURT_HOLE.value.set(C.x0,C.z0,C.x1,C.z1); else COURT_HOLE.value.set(1e5,1e5,1e5+1,1e5+1);
+}
+function snapshotKuleLife(){
+  SITE_DATA.kule={ name:'Kule', ENT:JSON.parse(JSON.stringify(ENT)), routes:{south:WALK_ROUTES.south,north:WALK_ROUTES.north}, seats:[...SEATS], smoke:SITE.smokeZones,
+    chat:[...CHAT_SPOTS], nav:[...NAV_RECTS], bins:[...TRASH_BINS], areas:JSON.parse(JSON.stringify(AREAS)), stalls:[...stalls], trees:[...treeSpots],
+    helipad:{...SITE.helipad,y:17.2}, policeVia:[...POLICE_VIA], diner:null,
+    general:{pos:V(360,215,430),target:V(0,55,0)}, bird:{pos:V(25,660,175),target:V(0,0,8)}, views:['K1','K2','K3'], camBoxes:null };
+  const pondBin=TRASH_BINS[TRASH_BINS.length-1];
+  for(const s of ['atom','tutom']) SITE_DATA[s].bins.push(pondBin);
+}
+const replArr=(arr,src)=>{ arr.length=0; arr.push(...src); };
+function respawnSiteLife(){
+  if(!lifeInit) return;
+  const q=Qs(), wet=Math.max(WX.rain,WX.snow), night=G.uNight.value;
+  for(const mb of DB.team.slice(0,Math.min(3,DB.team.length))) spawnWalker(false,mb);
+  for(let i=0;i<Math.min(1,q.groups);i++) spawnGroup(true);
+  for(let i=0;i<q.joggers;i++) spawnJogger();
+  for(let i=0;i<Math.ceil(Math.min(5,q.walkers)*(1-night*.75)*(1-wet*.85)*.5);i++) spawnDiner(true);
+  if(wet<.3){ for(let i=0;i<Math.min(3,q.walkers);i++) spawnWalker(true); for(let i=0;i<Math.min(2,q.groups);i++) spawnChat(true); }
+}
+function applySiteLife(site){
+  const D=SITE_DATA[site];
+  if(followAgent) stopTeamFollow(); closeBubble();
+  for(const a of [...agents]) removeAgent(a); groups.length=0;
+  for(const l of [...litterList]) removeLitter(l);
+  for(const k of Object.keys(ENT)) delete ENT[k]; Object.assign(ENT,JSON.parse(JSON.stringify(D.ENT)));
+  WALK_ROUTES.south=D.routes.south; WALK_ROUTES.north=D.routes.north;
+  for(const s of D.seats){ s.taken=null; delete s._app; } replArr(SEATS,D.seats);
+  SITE.smokeZones=D.smoke; replArr(CHAT_SPOTS,D.chat); replArr(NAV_RECTS,D.nav); NAV=null;
+  replArr(TRASH_BINS,D.bins);
+  for(const k of Object.keys(AREAS)) delete AREAS[k]; Object.assign(AREAS,JSON.parse(JSON.stringify(D.areas)));
+  replArr(treeSpots,D.trees); Object.assign(SITE.helipad,D.helipad); replArr(POLICE_VIA,D.policeVia);
+  _camBldgBoxes=null;
+  // süren olaylar: kedi kurtarma ve polis görevi kapatılır
+  const fire=emList.find(e=>e.em==='fire'); if(emRescue&&fire){ try{ endRescue(fire,false); }catch(e){ emRescue=null; } }
+  const pol=emList.find(e=>e.em==='pol'); if(pol&&pol.mission){ try{ endPolice(pol); }catch(e){} }
+  // araçlar: halka yoldakiler devam eder, diğerleri yeni yerleşkenin otoparklarına yerleşir
+  for(const s of stalls) s.car=null; replArr(stalls,D.stalls); for(const s of stalls) s.car=null;
+  if(carList.length){ const order=[...stalls].sort(()=>Math.random()-.5); let k=0;
+    for(const c of carList){
+      if(c.state==='ring'){ c.homeLot=null; continue; }
+      c.pts=null; c.pi=0; c.speed=0; c.off=0; c.stuckT=0; c.stall=null; c.wait=0;
+      const s=order[k++]; if(s&&Math.random()<.75){ c.state='parked'; c.stall=s; s.car=c; c.x=c.rx=s.x; c.z=c.rz=s.z; c.yaw=s.yaw; }
+      else { c.state='off'; cars.setMatrixAt(c.slot,_zero); carLights.setMatrixAt(c.slot,_zero); } }
+    updateCars.next=lifeT+R2(2,5); }
+  // hayvanlar kendi bölgelerine taşınır
+  for(const a of animals){ if(a.busy) continue; const A=AREAS[a.areas[0]]||AREAS.south; if(!A) continue;
+    a.x=R2(A[0],A[1]); a.z=R2(A[2],A[3]); a.tx=null; a.tz=null; a.path=null; a.timer=R2(1,5); a.fleeT=0; }
+  respawnSiteLife();
+}
+function siteViewsList(){ const D=SITE_DATA[CUR_SITE]||SITE_DATA.kule;
+  return [['general','home','Genel'],...(D?.views||['K1','K2','K3']).map(id=>[id,'tower',(towerInfo[id]?.tw.name||id).replace(/^TUTOM /,'')]),['bird','bird','Kuşbakışı']]; }
+const BRAND_ICONS={
+  kule:b=>b.dataset.kuleIcon,
+  atom:()=>'<defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4e6"/><stop offset="1" stop-color="#2a6fd6"/></linearGradient></defs><rect x="4" y="22" width="24" height="6" rx="1" fill="#cdbfa3"/><rect x="10" y="17" width="12" height="5" fill="#3a5068"/><rect x="9" y="11" width="14" height="6" rx="1" fill="url(#lgA)"/><rect x="10" y="8" width="12" height="3" fill="#3a5068"/><rect x="9" y="2.5" width="14" height="5.5" rx="1" fill="url(#lgA)"/><rect x="15" y="2.5" width="2" height="19" fill="#1d2228"/><path d="M2 28.5h28" stroke="#9fb3d1" stroke-width="1.5" stroke-linecap="round"/>',
+  tutom:()=>'<rect x="3" y="12" width="12" height="16" rx="1" fill="#5f7f99"/><rect x="3" y="11" width="12" height="2" fill="#e8e5df"/><rect x="17" y="9" width="12" height="19" rx="1" fill="#e2892f"/><rect x="19" y="12" width="3" height="3" fill="#f0b440"/><rect x="24" y="16" width="3" height="3" fill="#cdc7bb"/><rect x="19" y="21" width="3" height="3" fill="#4f6f88"/><rect x="17" y="8" width="12" height="2" fill="#e8e5df"/><rect x="7" y="4" width="14" height="6" rx="1" fill="#5f9097" transform="rotate(-12 14 7)"/><path d="M2 28.5h28" stroke="#9fb3d1" stroke-width="1.5" stroke-linecap="round"/>' };
+function renderBrand(){ const M=SITE_META[CUR_SITE]||SITE_META.kule, b=document.querySelector('#topbar .brand');
+  if(!b) return; const bb=b.querySelector('b'); if(bb) bb.textContent=M.name;
+  { const sv=b.querySelector('svg'); if(sv){ if(!b.dataset.kuleIcon) b.dataset.kuleIcon=sv.innerHTML; sv.innerHTML=BRAND_ICONS[CUR_SITE](b); } }
+  const nx=SITE_ORDER[(SITE_ORDER.indexOf(CUR_SITE)+1)%SITE_ORDER.length];
+  b.title=`Yerleşke: ${M.name} · değiştirmek için tıklayın (sıradaki: ${SITE_META[nx].name})`;
+  b.dataset.site=CUR_SITE; }
+function applySite(site,opts={}){
+  if(!SITE_LAYER[site]) site='kule';
+  const prev=CUR_SITE, changed=prev!==site||opts.force;
+  if(!changed) return;
+  if(!opts.instant) snapshotFade();
+  CUR_SITE=site; DB.view.site=site;
+  for(const [s,l] of Object.entries(SITE_LAYER)){ const on=s===site; for(const lay of [camera.layers,sun.shadow.camera.layers,raycaster.layers]) on?lay.enable(l):lay.disable(l); }
+  applyTerrainSite(site);
+  if(selected) deselect(); hovered=null; tooltip.classList.add('hidden'); updateOutline();
+  applySiteLife(site);
+  renderBrand(); initViews(); setActiveView(null);
+  if(!opts.noFly) flyToView('general');
+  saveLocalPrefs();
+  if(!opts.instant) toast(`🏢 ${SITE_META[site].name} yerleşkesi`,'info',1600);
+  if(!opts.instant&&typeof runLiveSiteWeather==='function') runLiveSiteWeather(site);
+}
+function cycleSite(){ applySite(SITE_ORDER[(SITE_ORDER.indexOf(CUR_SITE)+1)%SITE_ORDER.length]); }
+function initSites(){
+  if(sitesInited) return; sitesInited=true;
+  // yerleşke neon çizgileri (Cyberpunk tarzı)
+  for(const s of ['atom','tutom']){ const a=neonLines(siteNeon[s].a,CONFIG.palettes.neonA,1.5), b=neonLines(siteNeon[s].b,CONFIG.palettes.neonB,1.7); a.userData.siteTag=b.userData.siteTag=s; cyberGroup.add(a,b); a.layers.set(SITE_LAYER[s]); b.layers.set(SITE_LAYER[s]); }
+  classifyKuleInner();
+  for(const s of ['atom','tutom']) siteGroups[s].traverse(o=>o.layers.set(SITE_LAYER[s]));
+  snapshotKuleLife();
+  camera.layers.enable(SITE_LAYER.kule); sun.shadow.camera.layers.enable(SITE_LAYER.kule); raycaster.layers.enable(SITE_LAYER.kule);
+  const b=document.querySelector('#topbar .brand');
+  if(b){ b.classList.add('site-switch'); b.setAttribute('role','button'); b.tabIndex=0; b.onclick=()=>cycleSite();
+    b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleSite(); } }; }
+  const want=DB.view.site||'kule';
+  if(want!=='kule') applySite(want,{instant:true,noFly:true}); else renderBrand();
+}
+
 function init(){
   initConsentGate();
   initTopbar(); initViews(); initSummary();
+  initSites();
   ['#weather','#blender-sub','#heat-metric'].forEach(s=>enhanceSelect(document.querySelector(s)));
   initLiveIstanbulWeather();
   // üst bar sığmadığında: başlık üzerinde fare tekerleği ile sağa–sola kaydır
