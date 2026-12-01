@@ -125,8 +125,8 @@ No bundlers, Node.js packages, or build steps are required.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/EgeGurkan/ProjectManager.git
-   cd ProjectManager
+   git clone https://github.com/EgeGurkan/ProjectManagement.git
+   cd ProjectManagement
    ```
 2. Open `index.html` directly in any modern WebGL2 browser (**Chrome**, **Edge**, **Firefox**, or **Safari**)—even over `file://`—or serve it locally:
    ```bash
@@ -139,7 +139,7 @@ No bundlers, Node.js packages, or build steps are required.
 
 ### Android APK
 
-The latest **`ProjectManagement.apk`** is available on the [Releases page](https://github.com/EgeGurkan/ProjectManager/releases). The workflow in `.github/workflows/main.yml` builds it on every push to `main` (or manually from the **Actions** tab) and uploads a **`ProjectManagement`** artifact that contains a single signed file: **`ProjectManagement.apk`**.
+The latest **`ProjectManagement.apk`** is available on the [Releases page](https://github.com/EgeGurkan/ProjectManagement/releases). The workflow in `.github/workflows/main.yml` builds it on every push to `main` (or manually from the **Actions** tab) and uploads a **`ProjectManagement`** artifact that contains a single signed file: **`ProjectManagement.apk`**.
 
 To sign every build with the same key (so updates install over earlier versions), add the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without them, each build is signed with a new temporary key.
 
@@ -173,7 +173,7 @@ Core architectural, visual, and organizational parameters live in the `CONFIG` b
 - **Trademarks:** All names, trademarks and logos (including "İş Bankası", "Google Sheets", "Google Drive", "Google Apps Script" and "Three.js") belong to their respective owners and are used only for identification and description. No third-party logos are used.
 - **Third-party services:** Live weather data and the optional Google Sheets / Apps Script synchronization are provided by third-party services under their own terms.
 - **No warranty:** The software is provided **"as is", without warranty of any kind**, express or implied. To the maximum extent permitted by law, the author is not liable for any damages, data loss or other liability arising from its use.
-- **Removal requests:** If you are a rights holder and want something changed or removed, please [open an issue](https://github.com/EgeGurkan/ProjectManager/issues).
+- **Removal requests:** If you are a rights holder and want something changed or removed, please [open an issue](https://github.com/EgeGurkan/ProjectManagement/issues).
 
 ## License
 
