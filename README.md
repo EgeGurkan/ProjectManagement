@@ -177,4 +177,4 @@ Core architectural, visual, and organizational parameters live in the `CONFIG` b
 
 ## License
 
-Released under the [MIT License](LICENSE) © 2026 ProjectManager Contributors.
+Released under the [MIT License](LICENSE) © 2026 ProjectManagement Contributors.
